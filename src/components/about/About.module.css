@@ -1,0 +1,228 @@
+.section {
+  padding: clamp(96px, 12vw, 160px) 0;
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.card {
+  position: relative;
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: linear-gradient(160deg, var(--surface-2), var(--surface) 60%);
+  overflow: hidden;
+  transition:
+    border-color 0.4s var(--ease-out),
+    transform 0.4s var(--ease-out);
+}
+
+.card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-4px);
+}
+
+.intro {
+  grid-column: span 4;
+}
+
+/* Tanıtım kartının köşesindeki dev tırnak işareti */
+.intro::after {
+  content: "\201C";
+  position: absolute;
+  right: 24px;
+  bottom: -60px;
+  font-family: var(--font-display);
+  font-size: 16rem;
+  line-height: 1;
+  color: rgba(155, 123, 255, 0.08);
+  pointer-events: none;
+}
+
+.lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1rem + 1vw, 1.75rem);
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+.lead strong {
+  color: var(--purple-soft);
+}
+
+.lead em {
+  font-style: normal;
+  color: var(--olive);
+}
+
+.body {
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+.stats {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(47, 147, 132, 0.25), transparent 60%),
+    linear-gradient(160deg, var(--surface-2), var(--surface));
+}
+
+.stat {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.stat:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.statValue {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.statLabel {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.skills {
+  grid-column: span 3;
+}
+
+.journey {
+  grid-column: span 3;
+  background:
+    radial-gradient(100% 70% at 0% 100%, rgba(155, 123, 255, 0.18), transparent 60%),
+    linear-gradient(160deg, var(--surface-2), var(--surface));
+}
+
+.cardTitle {
+  font-size: 1.15rem;
+  margin-bottom: 22px;
+}
+
+.skillGroup + .skillGroup {
+  margin-top: 18px;
+}
+
+.skillGroupTitle {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin-bottom: 10px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.chip {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.86rem;
+  transition:
+    border-color 0.25s var(--ease-out),
+    color 0.25s var(--ease-out),
+    background-color 0.25s var(--ease-out);
+}
+
+.chip:hover {
+  border-color: var(--olive);
+  color: var(--olive);
+  background: rgba(174, 189, 109, 0.08);
+}
+
+.timeline {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.timelineItem {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  position: relative;
+}
+
+/* Adımları birleştiren dikey çizgi */
+.timelineItem:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 44px;
+  bottom: -22px;
+  width: 1px;
+  background: linear-gradient(var(--purple), transparent);
+}
+
+.timelineStep {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(155, 123, 255, 0.4);
+  background: rgba(155, 123, 255, 0.1);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--purple-soft);
+}
+
+.timelineTitle {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.timelineText {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+@media (max-width: 900px) {
+  .intro,
+  .stats,
+  .skills,
+  .journey {
+    grid-column: span 6;
+  }
+
+  .stats {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    flex: 1 1 140px;
+    flex-direction: column;
+    gap: 6px;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}

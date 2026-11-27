@@ -1,0 +1,66 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--muted);
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+
+/* Hover'da alttan dolan renk */
+.link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, var(--purple-deep), var(--petrol));
+  transform: translateY(101%);
+  transition: transform 0.35s var(--ease-out);
+}
+
+.link:hover,
+.link:focus-visible {
+  color: var(--text);
+  border-color: transparent;
+  transform: translateY(-3px);
+}
+
+.link:hover::before,
+.link:focus-visible::before {
+  transform: translateY(0);
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.large .link {
+  width: auto;
+  height: 52px;
+  padding: 0 20px;
+}
+
+.label {
+  font-size: 0.95rem;
+  font-weight: 500;
+}

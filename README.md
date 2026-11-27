@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Yusuf Tunç — Portfolyo
 
-## Getting Started
+Kişisel portfolyo sitem. Next.js ile, TypeScript ve Tailwind kullanmadan, düz JavaScript ve CSS Modules ile yazıldı.
 
-First, run the development server:
+## Öne çıkanlar
+
+- **Açılış animasyonu:** Noktalardan oluşan büyük bir "YT" ekranın ortasında belirir, patlar ve noktalar giriş bölümündeki halkada yeniden birleşir.
+- **İnteraktif nokta halkası:** Fare üzerinden geçtiğinde noktalar imlecin gittiği yöne dağılıp yaylanarak yerine döner (canvas, kütüphanesiz).
+- **Projeler:** Liquid glass görünümlü 3B coverflow. Ortadaki görsel fareyle hafifçe eğilir; projeler arasında sürükleyerek, yandaki görsellere tıklayarak ya da oklarla geçilir.
+- **Hakkımda:** Bento düzeninde tanıtım, sayılar, teknolojiler ve yolculuk.
+
+## Teknolojiler
+
+- [Next.js 16](https://nextjs.org) (App Router) ve React 19
+- [Motion](https://motion.dev) geçişler ve animasyonlar için
+- [react-icons](https://react-icons.github.io/react-icons/) sosyal medya ve arayüz ikonları için
+- CSS Modules
+
+## Çalıştırma
+
+Node.js 20.9 veya üstü gerekir.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ardından [http://localhost:3000](http://localhost:3000) adresini aç.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+| Komut | Ne yapar |
+|---|---|
+| `npm run dev` | Geliştirme sunucusunu başlatır |
+| `npm run build` | Production derlemesi alır |
+| `npm start` | Derlenmiş sürümü çalıştırır |
+| `npm run lint` | ESLint ile kodu kontrol eder |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Proje yapısı
 
-## Learn More
+```
+src/
+├── app/                 Sayfa, layout ve genel stiller (renkler, cam yüzey)
+├── components/
+│   ├── hero/            Giriş bölümü, açılış animasyonu, nokta halkası
+│   ├── about/           Hakkımda
+│   ├── projects/        Coverflow, açıklama paneli, galeri, sürükleme
+│   ├── contact/         İletişim ve alt bilgi
+│   ├── nav/             Üst menü
+│   ├── social/          Sosyal medya bağlantıları
+│   └── ui/              Ortak parçalar (ekrana girince belirme vb.)
+├── data/                Kişisel bilgiler, projeler, hakkımda içeriği
+└── lib/                 Nokta yerleşimi ve animasyon fiziği
+```
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+İçeriği değiştirmek için `src/data/` klasöründeki dosyaları düzenlemek yeterli.

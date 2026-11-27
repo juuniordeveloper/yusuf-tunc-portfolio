@@ -1,0 +1,136 @@
+/* Bölüm tam olarak bir ekran yüksekliği: üstte başlık, ortada coverflow, altta cam panel */
+.section {
+  position: relative;
+  height: 100vh;
+  min-height: 640px;
+  padding: calc(var(--nav-height) + 12px) 0 28px;
+  /* html'deki scroll-padding'i iptal et: #projeler linki bölümün tam başına gitsin */
+  scroll-margin-top: calc(var(--nav-height) * -1);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.ambientLayer {
+  position: absolute;
+  inset: 12% 18%;
+  /* Açık renkli görseller (ör. beyaz CV) arka planı patlatmasın diye karartılır */
+  filter: blur(90px) saturate(160%) brightness(0.55);
+  opacity: 0.4;
+}
+
+.ambientImage {
+  object-fit: cover;
+}
+
+.inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1440px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: 8px;
+}
+
+.index {
+  font-family: var(--font-display);
+  color: var(--purple);
+}
+
+.title {
+  font-size: clamp(1.8rem, 1rem + 1.8vw, 2.8rem);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.counter {
+  margin-right: 10px;
+  font-family: var(--font-display);
+  color: var(--faint);
+  font-size: 0.95rem;
+}
+
+.counterCurrent {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.arrow:hover {
+  transform: scale(1.08);
+}
+
+.arrow:active {
+  transform: scale(0.96);
+}
+
+/* Kartlar bu alanın yüksekliğini doldurur; 3B için perspektif */
+.stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  perspective: 1800px;
+  transform-style: preserve-3d;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+@media (max-height: 820px) {
+  .section {
+    padding-bottom: 18px;
+  }
+
+  .inner {
+    gap: 14px;
+  }
+
+  .title {
+    font-size: 1.7rem;
+  }
+
+  .eyebrow {
+    margin-bottom: 4px;
+  }
+}
