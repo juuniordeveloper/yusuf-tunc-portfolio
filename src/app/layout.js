@@ -1,5 +1,6 @@
 import { Space_Grotesk, Inter } from "next/font/google";
 import { profile } from "@/data/profile";
+import { site } from "@/data/site";
 import "./globals.css";
 
 const displayFont = Space_Grotesk({
@@ -13,9 +14,53 @@ const bodyFont = Inter({
   subsets: ["latin", "latin-ext"],
 });
 
+const { google, bing } = site.verification;
+
+// Paylaşım görseli (opengraph-image.js) ve ikonlar (icon.svg, apple-icon.js)
+// app klasöründeki dosyalardan otomatik eklenir.
 export const metadata = {
-  title: `${profile.name} — ${profile.role}`,
-  description: profile.summary,
+  metadataBase: new URL(site.url),
+  title: {
+    default: site.title,
+    template: `%s | ${profile.name}`,
+  },
+  description: site.description,
+  applicationName: profile.name,
+  authors: [{ name: profile.name, url: site.url }],
+  creator: profile.name,
+  keywords: site.keywords,
+  category: "technology",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: site.locale,
+    url: "/",
+    siteName: profile.name,
+    title: site.title,
+    description: site.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  verification: {
+    google,
+    other: bing ? { "msvalidate.01": bing } : undefined,
+  },
 };
 
 export default function RootLayout({ children }) {

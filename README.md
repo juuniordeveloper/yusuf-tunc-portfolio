@@ -9,6 +9,20 @@ Kişisel portfolyo sitem. Next.js ile, TypeScript ve Tailwind kullanmadan, düz 
 - **Projeler:** Liquid glass görünümlü 3B coverflow. Ortadaki görsel fareyle hafifçe eğilir; projeler arasında sürükleyerek, yandaki görsellere tıklayarak ya da oklarla geçilir.
 - **Hakkımda:** Bento düzeninde tanıtım, sayılar, teknolojiler ve yolculuk.
 
+## SEO ve yapay zekâ görünürlüğü (GEO)
+
+| Dosya | Ne işe yarar |
+|---|---|
+| `src/app/layout.js` | Başlık, açıklama, canonical, Open Graph / X kartı, robots, doğrulama kodları |
+| `src/app/opengraph-image.js` | Link paylaşıldığında çıkan 1200×630 önizleme görseli |
+| `src/app/icon.svg`, `src/app/apple-icon.js` | Sekme ikonu ve Apple ana ekran ikonu |
+| `src/app/robots.js` | `/robots.txt`: tüm botlara ve yapay zekâ botlarına (GPTBot, ClaudeBot, PerplexityBot…) izin |
+| `src/app/sitemap.js` | `/sitemap.xml`: ana sayfa ve proje görselleri |
+| `src/components/seo/JsonLd.js` | schema.org verisi: Person, WebSite, ProfilePage ve projeler |
+| `src/app/llms.txt/route.js` | `/llms.txt`: yapay zekâ araçları için sitenin düz metin özeti |
+
+Hepsi `src/data/` içindeki verilerden üretilir. Site adresi ve doğrulama kodları ortam değişkenleriyle verilir; örnek için `.env.example` dosyasına bak.
+
 ## Teknolojiler
 
 - [Next.js 16](https://nextjs.org) (App Router) ve React 19
