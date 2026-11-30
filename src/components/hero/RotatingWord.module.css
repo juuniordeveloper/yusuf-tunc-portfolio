@@ -1,7 +1,9 @@
 .pill {
   position: relative;
   display: inline-grid;
+  justify-items: center;
   vertical-align: bottom;
+  box-sizing: content-box;
   padding: 0 0.35em;
   margin: 0 0.1em;
   border-radius: 0.4em;
@@ -26,6 +28,14 @@
   grid-area: 1 / 1;
   display: inline-block;
   white-space: nowrap;
+}
+
+/* Genişlik ölçümü için görünmez kopya (yer kaplamaz) */
+.measure {
+  position: absolute;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .srOnly {

@@ -224,3 +224,36 @@
     font-size: 0.7rem;
   }
 }
+
+/* Telefonda açıklama tek sütun: önce başlık ve metin, altında öne çıkanlar */
+@media (max-width: 760px) {
+  .panel {
+    width: 100%;
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .description {
+    -webkit-line-clamp: 4;
+  }
+
+  .side {
+    padding-left: 0;
+    padding-top: 16px;
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .sideFooter {
+    flex-wrap: wrap;
+  }
+
+  .galleryButton {
+    margin-left: 0;
+  }
+}

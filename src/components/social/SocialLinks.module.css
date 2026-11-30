@@ -54,3 +54,14 @@
 .link:hover .arrow {
   transform: translate(2px, -2px) rotate(8deg);
 }
+
+@media (max-width: 520px) {
+  .list {
+    gap: 8px;
+  }
+
+  .link {
+    padding: 7px 13px;
+    font-size: 0.85rem;
+  }
+}

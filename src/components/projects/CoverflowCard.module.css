@@ -68,3 +68,19 @@
 .center:hover .glare {
   opacity: 1;
 }
+
+/* Telefonda ortadaki kart ekran genişliğine sığar */
+@media (max-width: 760px) {
+  .slot {
+    max-width: calc(100vw - 48px);
+  }
+
+  .card {
+    padding: 6px;
+    border-radius: 20px;
+  }
+
+  .frame {
+    border-radius: 15px;
+  }
+}
