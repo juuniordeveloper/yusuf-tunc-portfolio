@@ -1,5 +1,7 @@
 # Yusuf Tunç — Portfolyo
 
+**[yusuftunc.com.tr](https://yusuftunc.com.tr)**
+
 Kişisel portfolyo sitem. Next.js ile, TypeScript ve Tailwind kullanmadan, düz JavaScript ve CSS Modules ile yazıldı.
 
 ## Öne çıkanlar

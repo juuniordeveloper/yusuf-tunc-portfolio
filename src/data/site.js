@@ -1,9 +1,9 @@
 // Arama motorları (SEO) ve yapay zekâ araçları (GEO) için site ayarları.
-// Site yayına girince adresini .env.local veya Vercel ortam değişkenlerine yaz:
-//   NEXT_PUBLIC_SITE_URL=https://alanadin.com
+// Sitenin adresi yusuftunc.com.tr. Farklı bir adres (ör. önizleme) gerekirse
+// NEXT_PUBLIC_SITE_URL ortam değişkeniyle değiştirilebilir.
 import { profile } from "./profile";
 
-const DEFAULT_SITE_URL = "https://yusuf-tunc-portfolio.vercel.app";
+const DEFAULT_SITE_URL = "https://yusuftunc.com.tr";
 
 function readSiteUrl() {
   const raw = process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL;
@@ -19,7 +19,7 @@ export const site = {
   locale: "tr_TR",
   language: "tr-TR",
   // İçeriği güncellediğinde bu tarihi de güncelle (sitemap'te görünür)
-  lastUpdated: "2026-11-27",
+  lastUpdated: "2026-11-30",
   title: `${profile.name} — ${profile.role}`,
   description:
     "Yusuf Tunç, Türkiye'den bir front-end geliştirici. Next.js, React, Three.js ve Phaser ile tarayıcı oyunları ve web uygulamaları geliştiriyor: Anıt Ustası, CV Oluşturucu ve Raf Ustası.",
