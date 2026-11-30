@@ -58,7 +58,7 @@ export default function Projects() {
         <header className={styles.header}>
           <div>
             <p className={styles.eyebrow}>
-              <span className={styles.index}>02</span>
+              <span className={styles.dot} aria-hidden="true" />
               Projelerim
             </p>
             <h2 id="projects-title" className={styles.title}>

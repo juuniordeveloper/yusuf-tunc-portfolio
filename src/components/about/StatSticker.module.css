@@ -1,0 +1,61 @@
+.sticker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 26px 24px;
+  border-radius: 22px;
+  color: var(--bg);
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.75);
+  cursor: default;
+}
+
+/* Kartın köşesinde bant parçası: çıkartma yapıştırılmış gibi */
+.sticker::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 64px;
+  height: 20px;
+  margin-left: -32px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.35);
+  transform: rotate(-4deg);
+}
+
+.olive {
+  background: var(--olive);
+}
+
+.purple {
+  background: var(--purple-soft);
+}
+
+.petrol {
+  background: var(--petrol-soft);
+}
+
+.number {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 2rem + 3vw, 4.6rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

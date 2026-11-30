@@ -37,28 +37,36 @@
   max-width: 1440px;
 }
 
+/* Galeri geniş, ama başlık diğer bölümlerle aynı hizada */
 .header {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
+  width: 100%;
+  max-width: calc(var(--max-width) - 48px);
+  margin: 0 auto;
 }
 
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--olive);
-  margin-bottom: 8px;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(13, 11, 18, 0.5);
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 
-.index {
-  font-family: var(--font-display);
-  color: var(--purple);
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--purple-soft);
+  box-shadow: 0 0 0 4px rgba(196, 178, 255, 0.2);
 }
 
 .title {

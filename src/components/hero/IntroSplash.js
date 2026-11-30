@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { buildOrbLayout, createTextPoints, orbDotRadius, readDisplayFont } from "@/lib/orbLayout";
+import { buildOrbLayout, createTextPoints, loadLogoFont, orbDotRadius } from "@/lib/orbLayout";
 import { createBurst, drift, explode, gather, INTRO } from "@/lib/introBurst";
 import { fillDots, PALETTE } from "@/lib/swarm";
 import styles from "./IntroSplash.module.css";
@@ -133,11 +133,9 @@ export default function IntroSplash({ text, orbRef, onGatherStart, onDone }) {
       frameId = requestAnimationFrame(tick);
     };
 
-    document.fonts.ready
-      .catch(() => undefined)
-      .then(() => {
-        if (!isDisposed) start(readDisplayFont());
-      });
+    loadLogoFont().then((family) => {
+      if (!isDisposed) start(family);
+    });
 
     window.addEventListener("resize", resize);
     return () => {

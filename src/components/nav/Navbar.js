@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "motion/react";
+import { profile } from "@/data/profile";
 import styles from "./Navbar.module.css";
 
 const LINKS = [
@@ -42,30 +42,25 @@ export default function Navbar() {
   return (
     <header className={`${styles.header} ${isScrolled ? styles.scrolled : ""}`}>
       <nav className={`container ${styles.nav}`} aria-label="Ana menü">
-        <a href="#giris" className={styles.logo} aria-label="Başa dön">
-          <span className={styles.logoMark}>YT</span>
-          <span className={styles.logoDot} />
+        <a href="#giris" className={styles.name}>
+          {profile.name}
         </a>
 
         <ul className={styles.links}>
-          {LINKS.map(({ id, label }) => (
-            <li key={id}>
-              <a
-                href={`#${id}`}
-                className={`${styles.link} ${activeId === id ? styles.active : ""}`}
-                aria-current={activeId === id ? "true" : undefined}
-              >
-                {activeId === id && (
-                  <motion.span
-                    layoutId="nav-pill"
-                    className={styles.pill}
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                  />
-                )}
-                <span className={styles.linkText}>{label}</span>
-              </a>
-            </li>
-          ))}
+          {LINKS.map(({ id, label }) => {
+            const isActive = activeId === id;
+            return (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  className={`${styles.link} ${isActive ? styles.active : ""}`}
+                  aria-current={isActive ? "true" : undefined}
+                >
+                  {label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     </header>

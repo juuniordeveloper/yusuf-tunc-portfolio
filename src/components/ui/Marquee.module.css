@@ -1,0 +1,91 @@
+.band {
+  position: relative;
+  width: 110vw;
+  margin-left: -5vw;
+  padding: 18px 0;
+  overflow: hidden;
+  transform: rotate(var(--tilt));
+  contain: paint;
+  box-shadow: 0 20px 50px -30px rgba(0, 0, 0, 0.8);
+}
+
+.purple {
+  background: var(--purple-soft);
+  color: var(--bg);
+  --outline: var(--bg);
+}
+
+.olive {
+  background: var(--olive);
+  color: var(--bg);
+  --outline: var(--bg);
+}
+
+.dark {
+  background: rgba(13, 11, 18, 0.7);
+  border-block: 1px solid var(--border-strong);
+  color: var(--text);
+  --outline: var(--purple-soft);
+}
+
+/* Şerit ekran kartında ayrı katman olarak kayar (yeniden çizim yok) */
+.track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  animation: scroll 40s linear infinite;
+}
+
+.reverse {
+  animation-direction: reverse;
+}
+
+.group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1rem + 2vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+/* Her ikinci kelime içi boş harflerle */
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 1.4px var(--outline);
+}
+
+.star {
+  font-size: 0.6em;
+  color: currentColor;
+  -webkit-text-stroke: 0;
+}
+
+.outline .star {
+  color: var(--outline);
+}
+
+@keyframes scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

@@ -3,6 +3,7 @@ import { profile } from "@/data/profile";
 import { site } from "@/data/site";
 import "./globals.css";
 
+// Başlıklar ve YT nokta animasyonu Space Grotesk, gövde metni Inter.
 const displayFont = Space_Grotesk({
   variable: "--font-display",
   subsets: ["latin", "latin-ext"],

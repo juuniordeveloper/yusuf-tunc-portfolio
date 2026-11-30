@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { buildOrbLayout, orbDotRadius, readDisplayFont } from "@/lib/orbLayout";
+import { buildOrbLayout, loadLogoFont, orbDotRadius } from "@/lib/orbLayout";
 import { createSwarm, stepSwarm, drawSwarm } from "@/lib/swarm";
 import styles from "./ParticleOrb.module.css";
 
@@ -34,6 +34,7 @@ export default function ParticleOrb({ text = "YT", wrapperRef, isRevealed = true
     let frameId = 0;
     let isVisible = true;
     let isDisposed = false;
+    let fontFamily = "sans-serif";
 
     const build = () => {
       const size = wrapper.clientWidth;
@@ -44,7 +45,7 @@ export default function ParticleOrb({ text = "YT", wrapperRef, isRevealed = true
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       dotRadius = orbDotRadius(size);
-      const points = buildOrbLayout({ size, text, fontFamily: readDisplayFont() });
+      const points = buildOrbLayout({ size, text, fontFamily });
       swarm = createSwarm(points, { size });
     };
 
@@ -79,11 +80,10 @@ export default function ParticleOrb({ text = "YT", wrapperRef, isRevealed = true
     };
 
     // Font yüklenmeden çizersek harfler yedek fontla örneklenir
-    document.fonts.ready
-      .catch(() => undefined)
-      .then(() => {
-        if (isDisposed) return;
-        build();
+    loadLogoFont().then((family) => {
+      if (isDisposed) return;
+      fontFamily = family;
+      build();
         frameId = requestAnimationFrame(tick);
       });
 

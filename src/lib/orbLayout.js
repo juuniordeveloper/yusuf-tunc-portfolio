@@ -7,7 +7,7 @@ const ALPHA_THRESHOLD = 128;
 const RING_OUTER_RATIO = 0.47;
 const RING_INNER_RATIO = 0.37;
 const DOT_SPACING_RATIO = 1 / 68;
-const TEXT_SIZE_RATIO = 0.36;
+const TEXT_SIZE_RATIO = 0.42;
 const TEXT_SPACING_FACTOR = 0.72;
 const MIN_SPACING = 4;
 
@@ -80,10 +80,23 @@ export function orbDotRadius(size) {
   return Math.min(MAX_DOT_RADIUS, Math.max(MIN_DOT_RADIUS, size / 380));
 }
 
-/** next/font'un verdiği başlık fontu (canvas'a yazarken lazım). */
-export function readDisplayFont() {
-  const value = getComputedStyle(document.documentElement).getPropertyValue("--font-display");
-  return value.trim() || "sans-serif";
+const LOGO_FONT_WEIGHT = 700;
+
+/**
+ * YT harflerinin fontunu (next/font'un verdiği --font-logo) yükler ve adını döndürür.
+ * Sayfada bu fontla yazılmış yazı olmadığı için tarayıcı onu kendiliğinden indirmez;
+ * canvas'a çizmeden önce açıkça yüklenmesi gerekir. Yüklenemezse yedek fontla devam edilir.
+ * @returns {Promise<string>}
+ */
+export async function loadLogoFont() {
+  const value = getComputedStyle(document.documentElement).getPropertyValue("--font-logo").trim();
+  const family = value || "sans-serif";
+  try {
+    await document.fonts.load(`${LOGO_FONT_WEIGHT} 64px ${family}`, "YT");
+  } catch {
+    // Font yüklenemese de animasyon yedek fontla çalışır
+  }
+  return family;
 }
 
 /**

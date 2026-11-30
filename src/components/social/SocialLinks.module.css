@@ -1,7 +1,7 @@
 .list {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   list-style: none;
 }
 
@@ -9,20 +9,18 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.02);
-  color: var(--muted);
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(13, 11, 18, 0.7);
+  font-size: 0.9rem;
+  font-weight: 500;
   overflow: hidden;
   isolation: isolate;
   transition:
     color 0.3s var(--ease-out),
-    border-color 0.3s var(--ease-out),
-    transform 0.3s var(--ease-out);
+    border-color 0.3s var(--ease-out);
 }
 
 /* Hover'da alttan dolan renk */
@@ -31,16 +29,16 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(135deg, var(--purple-deep), var(--petrol));
+  background: var(--purple-soft);
   transform: translateY(101%);
+  border-radius: inherit;
   transition: transform 0.35s var(--ease-out);
 }
 
 .link:hover,
 .link:focus-visible {
-  color: var(--text);
-  border-color: transparent;
-  transform: translateY(-3px);
+  color: var(--bg);
+  border-color: var(--purple-soft);
 }
 
 .link:hover::before,
@@ -48,19 +46,11 @@
   transform: translateY(0);
 }
 
-.icon {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
+.arrow {
+  font-size: 0.85em;
+  transition: transform 0.3s var(--ease-out);
 }
 
-.large .link {
-  width: auto;
-  height: 52px;
-  padding: 0 20px;
-}
-
-.label {
-  font-size: 0.95rem;
-  font-weight: 500;
+.link:hover .arrow {
+  transform: translate(2px, -2px) rotate(8deg);
 }

@@ -1,0 +1,35 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 14px 14px 24px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(13, 11, 18, 0.75);
+  font-size: clamp(1rem, 0.9rem + 0.6vw, 1.3rem);
+  font-weight: 500;
+  transition: border-color 0.25s ease;
+}
+
+.button:hover {
+  border-color: var(--olive);
+}
+
+.label {
+  display: inline-block;
+  min-width: 10ch;
+  text-align: left;
+}
+
+.hint {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--olive);
+  color: var(--bg);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.hint:empty {
+  display: none;
+}

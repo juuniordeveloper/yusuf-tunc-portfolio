@@ -1,39 +1,30 @@
-import { FaEnvelope, FaGithub, FaInstagram, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 import { socials } from "@/data/profile";
+import Magnetic from "@/components/ui/Magnetic";
 import styles from "./SocialLinks.module.css";
 
-const ICONS = {
-  github: FaGithub,
-  linkedin: FaLinkedinIn,
-  instagram: FaInstagram,
-  x: FaXTwitter,
-  mail: FaEnvelope,
-};
-
 /**
- * Sosyal medya ikonları. size="lg" iletişim bölümünde etiketli büyük hali gösterir.
+ * Sosyal bağlantılar: imlece yapışan küçük haplar ("GitHub ↗").
  */
-export default function SocialLinks({ size = "md" }) {
-  const isLarge = size === "lg";
-
+export default function SocialLinks({ className = "" }) {
   return (
-    <ul className={`${styles.list} ${isLarge ? styles.large : ""}`}>
-      {socials.map(({ icon, label, href }) => {
-        const Icon = ICONS[icon];
+    <ul className={`${styles.list} ${className}`}>
+      {socials.map(({ label, href }) => {
         const isExternal = href.startsWith("http");
         return (
           <li key={label}>
-            <a
-              href={href}
-              className={styles.link}
-              aria-label={label}
-              title={label}
-              target={isExternal ? "_blank" : undefined}
-              rel={isExternal ? "noopener noreferrer" : undefined}
-            >
-              {Icon && <Icon aria-hidden="true" className={styles.icon} />}
-              {isLarge && <span className={styles.label}>{label}</span>}
-            </a>
+            <Magnetic strength={0.35}>
+              <a
+                href={href}
+                className={styles.link}
+                target={isExternal ? "_blank" : undefined}
+                rel={isExternal ? "noopener noreferrer" : undefined}
+              >
+                {label}
+                <span className={styles.arrow} aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            </Magnetic>
           </li>
         );
       })}

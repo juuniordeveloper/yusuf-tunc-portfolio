@@ -21,11 +21,12 @@
   --olive: #aebd6d;
   --olive-deep: #5f6b33;
 
-  --gradient: linear-gradient(115deg, var(--purple) 0%, var(--petrol-soft) 55%, var(--olive) 100%);
+  /* YT nokta animasyonu başlık fontuyla çizilir */
+  --font-logo: var(--font-display);
 
   --radius: 20px;
   --radius-sm: 12px;
-  --max-width: 1180px;
+  --max-width: 1120px;
   --nav-height: 72px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -49,22 +50,10 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body), system-ui, sans-serif;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-}
-
-/* Sayfanın arkasındaki yumuşak renk lekeleri */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(40vw 40vw at 85% 10%, rgba(155, 123, 255, 0.12), transparent 70%),
-    radial-gradient(35vw 35vw at 5% 60%, rgba(47, 147, 132, 0.1), transparent 70%),
-    radial-gradient(30vw 30vw at 60% 100%, rgba(174, 189, 109, 0.07), transparent 70%);
 }
 
 h1,
@@ -72,8 +61,9 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display), system-ui, sans-serif;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
 }
 
 a {
@@ -112,12 +102,6 @@ img {
   padding: 0 24px;
 }
 
-.gradient-text {
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 
 /* Liquid glass yüzey: buzlu cam, üst kenarda ışık çizgisi, yumuşak gölge */
 .glass {

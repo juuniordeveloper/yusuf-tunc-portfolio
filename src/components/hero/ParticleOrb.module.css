@@ -1,7 +1,7 @@
 .orb {
   position: relative;
   width: 100%;
-  max-width: 560px;
+  max-width: 680px;
   aspect-ratio: 1 / 1;
   margin-inline: auto;
   touch-action: pan-y;

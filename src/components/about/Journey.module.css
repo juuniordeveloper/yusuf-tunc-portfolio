@@ -1,0 +1,88 @@
+.heading {
+  margin-bottom: 18px;
+  font-size: 0.85rem;
+  color: var(--faint);
+}
+
+.track {
+  position: relative;
+  padding-left: 4px;
+}
+
+/* Arkadaki sönük çizgi ve kaydırdıkça dolan renkli kopyası */
+.rail,
+.fill {
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  left: 25px;
+  width: 2px;
+  border-radius: 2px;
+}
+
+.rail {
+  background: var(--border-strong);
+}
+
+.fill {
+  background: linear-gradient(var(--olive), var(--purple-soft));
+  transform-origin: top;
+}
+
+.list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.marker {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  transition:
+    background-color 0.4s var(--ease-out),
+    color 0.4s var(--ease-out),
+    border-color 0.4s var(--ease-out),
+    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.reached .marker {
+  background: var(--olive);
+  border-color: var(--olive);
+  color: var(--bg);
+  transform: scale(1.1) rotate(-8deg);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  transition: color 0.4s var(--ease-out);
+}
+
+.reached .title {
+  color: var(--purple-soft);
+}
+
+.text {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
