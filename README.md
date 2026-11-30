@@ -16,14 +16,14 @@ Kişisel portfolyo sitem. Next.js ile, TypeScript ve Tailwind kullanmadan, düz 
 | Dosya | Ne işe yarar |
 |---|---|
 | `src/app/layout.js` | Başlık, açıklama, canonical, Open Graph / X kartı, robots, doğrulama kodları |
-| `src/app/opengraph-image.js` | Link paylaşıldığında çıkan 1200×630 önizleme görseli |
-| `src/app/icon.svg`, `src/app/apple-icon.js` | Sekme ikonu ve Apple ana ekran ikonu |
+| `src/app/opengraph-image.png` | Link paylaşıldığında çıkan 1200×630 önizleme görseli |
+| `src/app/icon.svg`, `src/app/apple-icon.png` | Sekme ikonu ve Apple ana ekran ikonu |
 | `src/app/robots.js` | `/robots.txt`: tüm botlara ve yapay zekâ botlarına (GPTBot, ClaudeBot, PerplexityBot…) izin |
 | `src/app/sitemap.js` | `/sitemap.xml`: ana sayfa ve proje görselleri |
 | `src/components/seo/JsonLd.js` | schema.org verisi: Person, WebSite, ProfilePage ve projeler |
 | `src/app/llms.txt/route.js` | `/llms.txt`: yapay zekâ araçları için sitenin düz metin özeti |
 
-Hepsi `src/data/` içindeki verilerden üretilir. Site adresi ve doğrulama kodları ortam değişkenleriyle verilir; örnek için `.env.example` dosyasına bak.
+Görseller dışındakiler `src/data/` içindeki verilerden üretilir. Paylaşım görselindeki isim veya unvan değişirse PNG'nin yeniden hazırlanması gerekir. Site adresi ve doğrulama kodları ortam değişkenleriyle verilir; örnek için `.env.example` dosyasına bak.
 
 ## Teknolojiler
 
@@ -68,3 +68,20 @@ src/
 ```
 
 İçeriği değiştirmek için `src/data/` klasöründeki dosyaları düzenlemek yeterli.
+
+## Yayınlama
+
+Site [GitHub Pages](https://pages.github.com) üzerinde, `yusuftunc.com.tr` alan adıyla yayınlanır.
+
+- `next.config.mjs` içindeki `output: "export"` ayarı siteyi `out/` klasörüne sabit HTML dosyaları olarak çıkarır.
+- `main` dalına her push'ta `.github/workflows/deploy.yml` siteyi derler ve Pages'e yükler. Durumu repo sayfasındaki **Actions** sekmesinden izleyebilirsin.
+- Alan adı `public/CNAME` dosyasında ve repo **Settings → Pages** bölümünde tanımlı.
+- Google / Bing doğrulama kodlarını repo **Settings → Secrets and variables → Actions → Variables** bölümüne `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` ve `NEXT_PUBLIC_BING_SITE_VERIFICATION` adıyla ekle; sonraki yayında sayfaya eklenir.
+
+Yerelde derlenmiş hâli denemek için:
+
+```bash
+npm run build
+npx serve out
+```
+

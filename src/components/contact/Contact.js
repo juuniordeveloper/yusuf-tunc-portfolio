@@ -32,7 +32,7 @@ export default function Contact() {
           <span>
             © {profile.copyrightYear} {profile.name}
           </span>
-          <span>Next.js ve bolca nokta ile yapıldı.</span>
+          
         </div>
       </footer>
     </>
