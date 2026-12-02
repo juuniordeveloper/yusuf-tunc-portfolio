@@ -69,4 +69,27 @@ export const projects = [
     ],
     links: [],
   },
+  {
+    slug: "kostebek-kim",
+    title: "Köstebek Kim?",
+    kind: "Mantık Bulmacası",
+    year: "2026",
+    accent: "petrol",
+    description:
+      "Köylülerin söylediği ipuçlarını birleştirip aralarına sızmış köstebeği bulduğun tek kişilik bir mantık bulmacası. Masum olduğunu kanıtladığın her köylü yeni bir ipucu verir; yanlış suçlama can götürür.",
+    highlights: [
+      "Eğitim bölümüyle birlikte 3x3 ve 4x4 ızgaralarda 11 bölüm",
+      "Satır, sütun, komşuluk, köşe ve meslek grubu gibi 10 ipucu türü",
+      "Her bölümün yalnızca kesin bilgiyle çözülebildiğini doğrulayan çözücü",
+      "Köyden kervansaraya uzanan, kilitli bölümleri olan illüstre harita",
+      "Yıldız ve altın ilerlemesi localStorage'da, 90'dan fazla test",
+    ],
+    tech: ["Next.js 16", "React 19", "JavaScript", "CSS Modules", "node:test"],
+    images: [
+      { src: "/projects/kostebek-oyun.jpg", alt: "Köstebek Kim?: 4x4 köylü ızgarası ve köy defterindeki ipuçları", width: 1600, height: 1000 },
+      { src: "/projects/kostebek-harita.jpg", alt: "Köstebek Kim?: bağlar ve kervansaraylar arasından geçen bölüm haritası", width: 1600, height: 1000 },
+      { src: "/projects/kostebek-kazandi.jpg", alt: "Köstebek Kim?: üç yıldızla biten bölüm ekranı", width: 1600, height: 1000 },
+    ],
+    links: [{ label: "Kaynak kodu", href: "https://github.com/juuniordeveloper/find-the-mole" }],
+  },
 ];
