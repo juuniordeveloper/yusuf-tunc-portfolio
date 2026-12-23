@@ -1,0 +1,6 @@
+.section {
+  position: relative;
+  overflow-x: clip; /* fener ışığı gibi taşan süsler sayfayı genişletmesin */
+  background: linear-gradient(var(--sky));
+  background: linear-gradient(in oklab to bottom, var(--sky));
+}

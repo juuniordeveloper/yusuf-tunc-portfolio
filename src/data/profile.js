@@ -1,24 +1,34 @@
-// Sitedeki kişisel bilgiler tek yerde. Kendi bilgilerinle değiştir.
+// Sitedeki kişisel bilgiler tek yerde.
 export const profile = {
   name: "Yusuf Tunç",
   role: "Front-end Geliştirici",
-  greeting: "Merhaba, ben",
-  headline: "Tarayıcıda oyunlar ve kullanışlı araçlar geliştiriyorum.",
+  lead: "Tarayıcıda çalışan oyunlar ve işe yarayan uygulamalar yapıyorum.",
   summary:
-    "JavaScript ile başlayan yolculuğum; Next.js ile web uygulamalarına, Three.js ve Phaser ile tarayıcı oyunlarına uzandı. Temiz arayüzler, akıcı animasyonlar.",
+    "JavaScript ile başladı; Three.js ile oyunlara, Next.js ile web uygulamalarına uzandı. Karayel ve Kor Kalesi'nde modelleri, dokuları ve sesleri hazır dosyalardan değil koddan üretti.",
   email: "ytunc1192@gmail.com",
   location: "Türkiye",
-  // Girişte sırayla dönen kelimeler: "Tarayıcıda ___ yapan bir front-end geliştiriciyim."
-  heroWords: ["oyunlar", "araçlar", "animasyonlar", "deneyimler"],
   copyrightYear: 2026,
 };
 
-// Sitede "GitHub ↗" gibi küçük haplar olarak görünür. Linkleri kendi hesaplarınla güncelle.
-// Sadece gerçek profil adresleri (ör. linkedin.com/in/...) arama motorları için kişi bilgisine eklenir.
+// Yalnızca gerçek profil adresleri sitede görünür. "https://www.linkedin.com/" gibi
+// ana sayfa adresleri, kendi profilinle değiştirene kadar gizli kalır.
 export const socials = [
   { label: "GitHub", href: "https://github.com/juuniordeveloper" },
   { label: "LinkedIn", href: "https://www.linkedin.com/" },
   { label: "Instagram", href: "https://www.instagram.com/" },
-  { label: "X (Twitter)", href: "https://x.com/" },
-  { label: "E-posta", href: `mailto:${profile.email}` },
+  { label: "X", href: "https://x.com/" },
+];
+
+export const about = {
+  title: "Küçük alıştırmalarla başladım, şimdi dünyalar kuruyorum.",
+  paragraphs: [
+    "JavaScript'i küçük örneklerle öğrendim. Bugün aynı dille fırtınalı bir ada, lav akan bir vadi ve sipariş alan bir kafe çalışıyor.",
+    "Oyunun kurallarını görüntüden ayırıp test ediyorum. Akıcı bir geçiş, doğru bir boşluk ve klavyeyle de çalışan bir buton en çok uğraştığım yerler.",
+  ],
+};
+
+export const skillGroups = [
+  { title: "Oyun ve 3B", items: ["Three.js", "Phaser", "Canvas", "Web Audio", "GLSL"] },
+  { title: "Web", items: ["React", "Next.js", "CSS", "Tailwind CSS", "Node.js"] },
+  { title: "Dil ve araç", items: ["JavaScript", "TypeScript", "Vite", "Vitest", "Git"] },
 ];

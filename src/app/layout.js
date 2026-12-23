@@ -1,23 +1,30 @@
-import { Space_Grotesk, Inter } from "next/font/google";
+import { Archivo, Forum, Grandstander, Onest, Vollkorn_SC } from "next/font/google";
 import { profile } from "@/data/profile";
 import { site } from "@/data/site";
 import "./globals.css";
 
-// Başlıklar ve YT nokta animasyonu Space Grotesk, gövde metni Inter.
-const displayFont = Space_Grotesk({
+// Site başlıkları Archivo (genişliği hareketle değişebilen bir yazı tipi), metinler Onest.
+const displayFont = Archivo({
   variable: "--font-display",
   subsets: ["latin", "latin-ext"],
-  weight: ["500", "600", "700"],
+  axes: ["wdth"],
 });
 
-const bodyFont = Inter({
+const bodyFont = Onest({
   variable: "--font-body",
   subsets: ["latin", "latin-ext"],
 });
 
+// Bu oyunların başlıkları kendi dünyalarının yazı tipiyle yazılır.
+const forum = Forum({ variable: "--font-karayel", weight: "400", subsets: ["latin", "latin-ext"], preload: false });
+const vollkorn = Vollkorn_SC({ variable: "--font-kor", weight: "900", subsets: ["latin", "latin-ext"], preload: false });
+const grandstander = Grandstander({ variable: "--font-adaluna", weight: "800", subsets: ["latin", "latin-ext"], preload: false });
+
+const FONT_VARIABLES = [displayFont, bodyFont, forum, vollkorn, grandstander].map((font) => font.variable).join(" ");
+
 const { google, bing } = site.verification;
 
-// Paylaşım görseli (opengraph-image.js) ve ikonlar (icon.svg, apple-icon.js)
+// Paylaşım görseli (opengraph-image.png) ve ikonlar (icon.svg, apple-icon.png)
 // app klasöründeki dosyalardan otomatik eklenir.
 export const metadata = {
   metadataBase: new URL(site.url),
@@ -64,9 +71,12 @@ export const metadata = {
   },
 };
 
+// Mobil tarayıcı çubuğu sabah göğüyle aynı renkte
+export const viewport = { themeColor: "#1668dc" };
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="tr" className={`${displayFont.variable} ${bodyFont.variable}`}>
+    <html lang="tr" className={FONT_VARIABLES} data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );

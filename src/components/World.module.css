@@ -1,0 +1,23 @@
+/* Katmanlar: gökyüzü (1), dev başlıklar (1), adalar (2), metin ve düğmeler (3) */
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: clip;
+  pointer-events: none;
+}
+/* Ekrandan --margin (lvh) kadar taşar; sabit mi sayfayla mı kayacağını surface.js belirler */
+.world {
+  --margin: 10;
+  position: fixed;
+  top: calc(var(--margin) * -1lvh);
+  left: 0;
+  width: 100%;
+  height: calc((100 + 2 * var(--margin)) * 1lvh);
+  will-change: transform;
+}
+@media (max-width: 47.99rem) {
+  .world {
+    --margin: 18;
+  }
+}

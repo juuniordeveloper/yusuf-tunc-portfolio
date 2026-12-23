@@ -1,0 +1,141 @@
+.contact {
+  min-height: 190svh;
+  display: flex;
+  flex-direction: column;
+  padding: 8rem var(--gutter) 1.5rem;
+  overflow: clip;
+}
+/* Yeni günün güneşi, sayfanın sonuna yaklaştıkça ufuktan yükselir */
+.sun,
+.rays {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.sun {
+  z-index: 1;
+  width: clamp(15rem, 30vw, 32rem);
+  background: radial-gradient(circle at 50% 42%, #fffbe6, #ffeaa6 55%, #ffd27a);
+  box-shadow:
+    0 0 4rem 0.5rem rgb(255 236 170 / 0.9),
+    0 0 12rem 4rem rgb(255 190 120 / 0.6);
+  transform: translate(-50%, calc(105% - var(--t) * 78%));
+}
+.rays {
+  width: clamp(48rem, 120vw, 130rem);
+  background: radial-gradient(circle, rgb(255 226 160 / 0.75), rgb(255 170 130 / 0.34) 32%, transparent 68%);
+  transform: translate(-50%, calc(78% - var(--t) * 24%));
+}
+.far,
+.cloud {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(100% - 100svh + var(--y) * 1svh);
+  width: calc(var(--w) * 1vw);
+}
+.far {
+  z-index: 2;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  transform: translateY(calc((1 - var(--t)) * var(--lag) * 5svh));
+}
+/* Uzaktaki adalar hazır görüntüdür; adanın çevresindeki boşluk kadar taşar, ağır ağır salınır */
+.far img {
+  position: absolute;
+  inset: -25%;
+  width: 150%;
+  max-width: none;
+  animation: float 5.5s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -1.7s);
+}
+@keyframes float {
+  from {
+    transform: translateY(-3.5%) rotate(-1.2deg);
+  }
+  to {
+    transform: translateY(3.5%) rotate(1.2deg);
+  }
+}
+.cloud {
+  z-index: 3;
+  translate: -50% -50%;
+  transform: translateY(calc((1 - var(--t)) * var(--speed) * 9rem));
+  opacity: 0.94;
+}
+.cloud img {
+  width: 100%;
+}
+/* Yazı, sayfanın son ekranına göre konumlanır: altında adalar ve doğan güneş görünür */
+.inner {
+  position: absolute;
+  z-index: 4;
+  inset: calc(100% - 100svh + max(5rem, 12svh)) var(--gutter) auto;
+  max-width: 62rem;
+  margin-inline: auto;
+  text-align: center;
+}
+.title {
+  font-size: min(clamp(2.4rem, 1.4rem + 4.4vw, 5.6rem), 10svh);
+  font-stretch: 100%;
+  letter-spacing: -0.02em;
+}
+.text {
+  margin-top: 1.4rem;
+  font-size: var(--step-1);
+}
+.mail {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+}
+.mail a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.75rem;
+  padding: 0 1.8rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--night);
+  font-size: clamp(1.05rem, 0.9rem + 0.8vw, 1.5rem);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.35s var(--spring);
+}
+.mail a:hover {
+  transform: scale(1.04);
+}
+
+.footer {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.75rem;
+  width: 100%;
+  max-width: var(--wide);
+  margin: auto auto 0;
+  font-weight: 600;
+}
+.footer span {
+  margin-right: auto;
+}
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-underline-offset: 0.3em;
+}
+
+@media (max-width: 47.99rem), (max-aspect-ratio: 1/1) {
+  .far,
+  .cloud {
+    left: calc(var(--mx) * 1%);
+    top: calc(100% - 100svh + var(--my) * 1svh);
+    width: calc(var(--mw) * 1vw);
+  }
+}

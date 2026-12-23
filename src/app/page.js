@@ -1,34 +1,28 @@
-import Navbar from "@/components/nav/Navbar";
-import Hero from "@/components/hero/Hero";
-import About from "@/components/about/About";
-import Projects from "@/components/projects/Projects";
-import Contact from "@/components/contact/Contact";
-import JsonLd from "@/components/seo/JsonLd";
-import AnimatedBackground from "@/components/background/AnimatedBackground";
-import Marquee from "@/components/ui/Marquee";
-import { skillGroups } from "@/data/about";
-import styles from "./page.module.css";
-
-const SKILLS = skillGroups.flatMap((group) => group.items);
-const MOOD = ["Oyunlar", "Araçlar", "Animasyonlar", "Detaylar", "Noktalar", "Merak"];
+import JsonLd from "@/components/JsonLd";
+import Sky from "@/components/Sky";
+import World from "@/components/World";
+import ScrollMotion from "@/components/ScrollMotion";
+import DayBar from "@/components/DayBar";
+import Hero from "@/components/Hero";
+import About from "@/components/About";
+import Scene from "@/components/Scene";
+import Contact from "@/components/Contact";
+import { projects } from "@/data/projects";
 
 export default function Home() {
   return (
     <>
       <JsonLd />
-      <AnimatedBackground />
-      <Navbar />
+      <DayBar />
+      <Sky />
+      <World />
+      <ScrollMotion />
       <main>
         <Hero />
-        {/* Birbirini çaprazlayan iki kayan şerit */}
-        <div className={styles.crossed}>
-          <Marquee items={SKILLS} tilt={-3} tone="purple" />
-          <div className={styles.under}>
-            <Marquee items={MOOD} tilt={3} tone="dark" reverse />
-          </div>
-        </div>
         <About />
-        <Projects />
+        {projects.map((project, index) => (
+          <Scene key={project.slug} project={project} flip={index % 2 === 1} />
+        ))}
         <Contact />
       </main>
     </>

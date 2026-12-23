@@ -1,0 +1,191 @@
+/* Oyunun adı, oyunun kendi yazı tipiyle */
+.scene[data-project="karayel"] {
+  --title-font: var(--font-karayel);
+}
+.scene[data-project="kor-kalesi"] {
+  --title-font: var(--font-kor);
+}
+.scene[data-project="adaluna"] {
+  --title-font: var(--font-adaluna);
+}
+
+.pin {
+  position: relative;
+  padding: clamp(5.5rem, 13svh, 8rem) 0 0;
+}
+/* Başlık adanın arkasında kalır: gökyüzü katmanında durur */
+.back {
+  position: relative;
+  z-index: 1;
+  margin-inline: var(--gutter);
+  container-type: inline-size;
+}
+.front,
+.facts {
+  position: relative;
+  z-index: 3;
+}
+.front {
+  pointer-events: none;
+}
+.front > * {
+  pointer-events: auto;
+}
+.island {
+  width: 100%;
+  height: min(108vw, 62svh);
+  margin-top: -3.5vw;
+}
+.controls {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding-inline: var(--gutter);
+}
+.copy {
+  margin: 1.75rem var(--gutter) 0;
+  max-width: 34rem;
+}
+.kind {
+  font-weight: 700;
+}
+.description {
+  margin-top: 0.6rem;
+  font-size: var(--step-1);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.4rem;
+}
+.source {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 2px var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.35s var(--spring);
+}
+.source:hover {
+  transform: scale(1.05);
+}
+.source:active {
+  transform: scale(0.96);
+}
+
+.facts {
+  margin: 2rem var(--gutter) 0;
+}
+.facts li {
+  position: relative;
+  padding-block: 0.8rem;
+}
+.facts li::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--ink);
+  opacity: 0.28;
+  transform-origin: 0 0;
+  transition: transform 0.9s var(--glide) 0.15s;
+}
+:global([data-motion]) .facts li:not([data-seen])::before {
+  transform: scaleX(0);
+}
+.tech {
+  color: var(--ink-soft);
+}
+
+/* Geniş ekran: sahne sabitlenir, ada ortada kalır; metin solda, özellikler sağda sırayla açılır */
+@media (min-width: 60rem) and (min-height: 34.01rem) {
+  .pin {
+    display: grid;
+    grid-template-rows: 200svh;
+    padding: 0;
+  }
+  .back,
+  .front,
+  .facts {
+    grid-area: 1 / 1;
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+  .back {
+    padding-top: clamp(4.75rem, 11svh, 7rem);
+  }
+  .front {
+    margin: 0;
+  }
+  .island {
+    position: absolute;
+    inset: 15svh 21vw 9svh;
+    width: auto;
+    height: auto;
+    margin: 0;
+  }
+  .controls {
+    position: absolute;
+    inset: auto 26vw clamp(0.9rem, 2.6svh, 1.75rem);
+    padding: 0;
+  }
+  .copy,
+  .facts ul {
+    position: absolute;
+    bottom: clamp(1.75rem, 6svh, 4rem);
+    width: clamp(15rem, 21vw, 23rem);
+  }
+  .copy {
+    left: var(--gutter);
+    margin: 0;
+    opacity: calc(var(--in) * 4 - 2.6);
+  }
+  .facts {
+    margin: 0;
+    pointer-events: none;
+  }
+  .facts ul {
+    right: var(--gutter);
+    pointer-events: auto;
+  }
+  .pin[data-flip="true"] .copy {
+    left: auto;
+    right: var(--gutter);
+  }
+  .pin[data-flip="true"] .facts ul {
+    right: auto;
+    left: var(--gutter);
+  }
+  .actions {
+    gap: 0.6rem;
+  }
+  .facts li {
+    --on: clamp(0, var(--t) * 5.4 - var(--i) + 1, 1);
+    opacity: var(--on);
+    transform: translateY(calc((1 - var(--on)) * 1.6rem));
+  }
+  .facts li::before,
+  :global([data-motion]) .facts li:not([data-seen])::before {
+    transform: scaleX(var(--on));
+    transition: none;
+  }
+}
+/* Basık dizüstü ekranı: liste başlığa değmesin */
+@media (min-width: 60rem) and (min-height: 34.01rem) and (max-height: 45rem) {
+  .copy,
+  .facts {
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  .description {
+    font-size: 1rem;
+  }
+  .facts li {
+    padding-block: 0.45rem;
+  }
+}

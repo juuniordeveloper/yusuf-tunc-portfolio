@@ -1,9 +1,8 @@
 // /llms.txt içeriği: yapay zekâ araçları için sitenin kısa, düz metin özeti (llmstxt.org biçimi).
-import { profile, socials } from "@/data/profile";
+import { profile, skillGroups } from "@/data/profile";
 import { projects } from "@/data/projects";
-import { skillGroups } from "@/data/about";
 import { site } from "@/data/site";
-import { isProfileUrl } from "./structuredData";
+import { realSocials } from "./structuredData";
 
 function projectSection(project) {
   const lines = [
@@ -13,23 +12,22 @@ function projectSection(project) {
     "",
     ...project.highlights.map((highlight) => `- ${highlight}`),
     `- Teknolojiler: ${project.tech.join(", ")}`,
-    ...project.links.map((link) => `- ${link.label}: ${link.href}`),
+    project.play && `- Tarayıcıda oyna: ${project.play}`,
+    project.source && `- Kaynak kodu: ${project.source}`,
   ];
-  return lines.join("\n");
+  return lines.filter((line) => line !== undefined).join("\n");
 }
 
 /** @returns {string} */
 export function buildLlmsText() {
-  const links = socials
-    .filter((social) => isProfileUrl(social.href))
-    .map((social) => `- [${social.label}](${social.href})`);
+  const links = realSocials().map((social) => `- [${social.label}](${social.href})`);
 
   return [
     `# ${profile.name}`,
     "",
     `> ${site.description}`,
     "",
-    `${profile.name}, ${profile.location} merkezli bir ${profile.role.toLowerCase()}. ${profile.summary}`,
+    `${profile.name}, ${profile.location} merkezli bir front-end geliştirici. ${profile.summary}`,
     "",
     "## Yetenekler",
     "",

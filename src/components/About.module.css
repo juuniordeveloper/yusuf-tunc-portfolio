@@ -1,0 +1,59 @@
+.inner {
+  position: relative;
+  z-index: 3;
+  max-width: calc(96rem + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: clamp(4rem, 12svh, 7rem) var(--gutter) clamp(3rem, 10svh, 6rem);
+  display: grid;
+  gap: 1.75rem;
+}
+.title {
+  font-size: clamp(2.35rem, 1.3rem + 4.4vw, 5.6rem);
+  font-stretch: 100%;
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+/* Kelimeler bölüm ekrana girdikçe sırayla koyulaşır */
+.title span {
+  opacity: clamp(0.14, var(--in) * (var(--count) + 5) - var(--i) - 3.5, 1);
+}
+.island {
+  width: 100%;
+  height: min(98vw, 60svh);
+}
+.text {
+  display: grid;
+  gap: 1rem;
+  font-size: var(--step-1);
+  max-width: 34rem;
+}
+.skills {
+  display: grid;
+  gap: 1rem;
+}
+.skills dt {
+  font-weight: 700;
+}
+.skills dd {
+  color: var(--ink-soft);
+}
+
+@media (min-width: 60rem) {
+  .inner {
+    min-height: 100svh;
+    align-content: center;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 4vw, 5rem);
+  }
+  .island {
+    grid-area: 1 / 2 / span 3;
+    height: 100%;
+    min-height: min(46vw, 82svh);
+  }
+  .skills {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    font-size: 1rem;
+    margin-top: 0.75rem;
+  }
+}

@@ -1,9 +1,9 @@
 // Arama motorları ve yapay zekâ için schema.org verisi (JSON-LD).
 // "Bu site kimin, o kişi ne yapıyor, hangi projeleri var" bilgisini makinenin okuyacağı biçimde verir.
-import { profile, socials } from "@/data/profile";
+import { profile, skillGroups, socials } from "@/data/profile";
 import { projects } from "@/data/projects";
-import { skillGroups } from "@/data/about";
 import { site, absoluteUrl } from "@/data/site";
+import { imageUrl } from "./imageUrl";
 
 const PERSON_ID = `${site.url}/#person`;
 const WEBSITE_ID = `${site.url}/#website`;
@@ -22,9 +22,9 @@ export function isProfileUrl(href) {
   }
 }
 
-/** Sitede kullanılan, kişiyi tanımlayan sosyal profil adresleri. */
-export function profileLinks() {
-  return socials.map((social) => social.href).filter(isProfileUrl);
+/** Sitede gösterilen, kişiyi tanımlayan sosyal profiller. */
+export function realSocials() {
+  return socials.filter((social) => isProfileUrl(social.href));
 }
 
 function personSchema() {
@@ -36,27 +36,27 @@ function personSchema() {
     jobTitle: profile.role,
     description: profile.summary,
     email: `mailto:${profile.email}`,
-    image: absoluteUrl("/opengraph-image"),
+    image: absoluteUrl("/opengraph-image.png"),
     address: { "@type": "PostalAddress", addressCountry: "TR" },
     knowsLanguage: ["tr"],
     knowsAbout: skillGroups.flatMap((group) => group.items),
-    sameAs: profileLinks(),
+    sameAs: realSocials().map((social) => social.href),
   };
 }
 
 function projectSchema(project) {
-  const repository = project.links.find((link) => link.href.includes("github.com"));
+  const url = project.play ?? project.source;
   return {
     "@type": "CreativeWork",
     name: project.title,
     genre: project.kind,
     description: project.description,
     dateCreated: project.year,
-    image: project.images.map((image) => absoluteUrl(image.src)),
+    image: project.shots.map((shot) => imageUrl(shot.name)),
     keywords: project.tech.join(", "),
     inLanguage: site.language,
     creator: { "@id": PERSON_ID },
-    ...(repository && { url: repository.href }),
+    ...(url && { url }),
   };
 }
 

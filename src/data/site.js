@@ -19,10 +19,10 @@ export const site = {
   locale: "tr_TR",
   language: "tr-TR",
   // İçeriği güncellediğinde bu tarihi de güncelle (sitemap'te görünür)
-  lastUpdated: "2026-11-30",
-  title: `${profile.name} — ${profile.role}`,
+  lastUpdated: "2026-12-23",
+  title: `${profile.name}, ${profile.role}`,
   description:
-    "Yusuf Tunç, Türkiye'den bir front-end geliştirici. Next.js, React, Three.js ve Phaser ile tarayıcı oyunları ve web uygulamaları geliştiriyor: Anıt Ustası, CV Oluşturucu ve Raf Ustası.",
+    "Yusuf Tunç, Türkiye'den bir front-end geliştirici. Three.js ve Next.js ile tarayıcı oyunları ve web uygulamaları yapıyor: Karayel, Kor Kalesi, Adaluna, Anıt Ustası ve daha fazlası.",
   keywords: [
     "Yusuf Tunç",
     "front-end geliştirici",
@@ -32,8 +32,10 @@ export const site = {
     "React",
     "JavaScript",
     "Three.js",
-    "Phaser",
     "web oyunları",
+    "tarayıcı oyunu",
+    "Karayel",
+    "Kor Kalesi",
   ],
   // Search Console / Bing Webmaster doğrulama kodları (yoksa boş kalır)
   verification: {
