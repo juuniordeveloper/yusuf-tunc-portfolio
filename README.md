@@ -2,19 +2,22 @@
 
 **[yusuftunc.com.tr](https://yusuftunc.com.tr)**
 
-Kişisel portfolyo sitem. Next.js, Three.js, düz JavaScript ve CSS Modules ile yazıldı.
+Kişisel portfolyo sitem. Next.js, düz JavaScript ve CSS Modules ile yazıldı.
 
-## Fikir: sayfa bir gün
+## Fikir: her proje kendini göstersin
 
-Site sabah 07.00'de açılır. Aşağı kaydırdıkça saat ilerler, gökyüzü değişir, gece olur ve sayfa ertesi sabah biter. Her proje günün bir saatinde durur.
+Site projeleri anlatmak yerine çalışırken gösterir. Her bölüm projenin kendi rengini taşır ve projenin yaptığı işi tek bir hareketle anlatır.
 
-- **Giriş:** Her proje bulutların üstünde uçan gerçek zamanlı bir 3B ada. Kaydırdıkça aralarından geçilir, her biri kendi bölümüne götürür. İsmin harfleri imleç yaklaşınca genişler.
-- **Gökyüzü:** Renkler CSS gradyanı, üstündeki bulut, yıldız, kor ve kar tek bir WebGL shader'ı. WebGL yoksa sayfa sade renklerle çalışır.
-- **Dokunulan adalar:** Bütün adalar sürüklenince döner. Anıtlar parça parça kurulur, kahve sipariş edilir, kırmızı butona basılır, ejderhaya ateş edilir, fenerin ışığı başlığı aydınlatır.
-- **Gerçek modeller:** Adaluna'nın adası, anıtlar, Kor Kalesi'nin kulesi ve Karayel'in feneri doğrudan oyunların kendisinden alındı; kalan her şey kodla kuruluyor.
-- **Telefon:** Parçalar ekrana girdikçe yerine oturur, adalar sayfayla birlikte kayar. Kareler yetişmezse çözünürlük kendiliğinden düşer. WebGL yoksa adaların hazır görüntüsü görünür.
-- **Canlı oyunlar:** Karayel ve Kor Kalesi geniş ekranda sayfanın içinde, telefonda yeni sekmede açılır.
-- Sistemde "hareketi azalt" açıksa animasyonlar durur.
+- **Giriş:** Tek bir çerçeve, projelerin gerçek ekranları arasında biçim değiştirir: geniş film, telefon, A4 sayfa. Yandaki liste aynı zamanda içindekiler.
+- **Halil İbrahim Demir:** Sitenin kendi filmi. Alttaki duraklara basınca film o ana gider.
+- **Ricam Var:** İstek telefondan otel paneline gider, onay geri döner.
+- **Döküm:** İki bin kare, sorulan soruya göre yeni bir grafiğe dökülür.
+- **Kahve Ortamı:** Siparişin dört aşaması bir desteden açılır.
+- **CV Oluşturucu:** Aynı CV'nin üstüne yeni şablon serilir.
+- **Karayel ve Kor Kalesi:** Bakılan oyunun penceresi genişler ve canlanır; oyunlar sayfanın içinde oynanır.
+- **Proje sayfaları:** Her projenin `/projeler/<ad>` adresinde ayrıntılı bir sayfası var.
+
+Animasyonlar kaydırmayı ele geçirmez, ekranda olmayan film oynamaz ve sistemde "hareketi azalt" açıksa hepsi durur.
 
 ## SEO ve yapay zekâ görünürlüğü (GEO)
 
@@ -24,7 +27,7 @@ Site sabah 07.00'de açılır. Aşağı kaydırdıkça saat ilerler, gökyüzü 
 | `src/app/opengraph-image.png` | Link paylaşıldığında çıkan 1200×630 önizleme görseli |
 | `src/app/icon.svg`, `src/app/apple-icon.png` | Sekme ikonu ve Apple ana ekran ikonu |
 | `src/app/robots.js` | `/robots.txt`: tüm botlara ve yapay zekâ botlarına (GPTBot, ClaudeBot, PerplexityBot…) izin |
-| `src/app/sitemap.js` | `/sitemap.xml`: ana sayfa ve proje görselleri |
+| `src/app/sitemap.js` | `/sitemap.xml`: ana sayfa, proje sayfaları ve görselleri |
 | `src/components/JsonLd.js` | schema.org verisi: Person, WebSite, ProfilePage ve projeler |
 | `src/app/llms.txt/route.js` | `/llms.txt`: yapay zekâ araçları için sitenin düz metin özeti |
 
@@ -33,8 +36,9 @@ Görseller dışındakiler `src/data/` içindeki verilerden üretilir. Paylaşı
 ## Teknolojiler
 
 - [Next.js 16](https://nextjs.org) (App Router) ve React 19
-- [Three.js](https://threejs.org), WebGL ve Canvas
-- CSS Modules
+- CSS Modules, kaydırmaya bağlı CSS animasyonları, View Transitions
+- Canvas (Döküm'ün grafiği)
+- [Commissioner](https://fonts.google.com/specimen/Commissioner) değişken yazı tipi
 
 ## Çalıştırma
 
@@ -58,31 +62,27 @@ Ardından [http://localhost:3000](http://localhost:3000) adresini aç.
 
 ```
 src/
-├── app/                 Sayfa, layout, genel stiller, SEO dosyaları
+├── app/
+│   ├── page.js                Ana sayfa: bölümlerin sırası
+│   ├── projeler/[slug]/       Proje sayfaları, tek şablon
+│   └── globals.css            Renkler, yazı ölçüleri, ortak kurallar
 ├── components/
-│   ├── Hero, About, Contact   Giriş, hakkımda ve kapanış
-│   ├── Scene, Shots           Proje bölümü ve görselleri
-│   ├── Island, World          Adanın sayfadaki yeri ve çizildiği tuval
-│   ├── ScrollMotion           Kaydırmayı CSS değişkenlerine çevirir, girişleri başlatır
-│   ├── Sky, DayBar            Hava katmanı; saat ve günün programı (menü)
-│   └── controls/              Adalara komut veren düğmeler
-├── world/
-│   ├── stage.js               Tek tuval, tek döngü: hangi ada nerede, ne zaman
-│   ├── view.js, surface.js    Adanın kamerası ve ışığı; tuvalin yeri ve çözünürlüğü
-│   ├── kit.js, land.js        Ortak malzemeler, şekiller, zemin, ağaç ve bulutlar
-│   └── islands/               Her ada kendi dosyasında
-├── data/                projects.js, day.js (saat ve gökyüzü), profile.js, site.js
-└── lib/                 Shader, görsel seçici, yapılandırılmış veri
+│   ├── Header, Hero, About, Contact
+│   ├── Room                   Proje bölümünün ortak iskeleti
+│   ├── Film, Picture          Film oynatıcı ve görsel
+│   └── rooms/                 Her projenin kendi bölümü
+├── data/                projects.js, profile.js, site.js, images.json
+└── lib/                 Hareket kancaları, Döküm animasyonu, yapılandırılmış veri
 public/img/              Her görselin 400, 800 ve 1600 px sürümü
-public/models/           Oyunlardan alınan sıkıştırılmış 3B modeller (GLB)
+public/film/             Geniş ve dar ekran için filmler (H.264)
 ```
 
 ### Proje eklemek
 
 1. Görselleri `public/img/<ad>-400.webp`, `-800.webp` ve `-1600.webp` olarak koy, boyutunu `src/data/images.json` dosyasına yaz.
-2. Projeyi `src/data/projects.js` listesine, saatini ve gökyüzünü aynı kimlikle `src/data/day.js` listesine ekle.
-3. Adasını `src/world/islands/<ad>.js` olarak kur, `src/world/stage.js` içindeki `ISLANDS` listesine ekle. Hazır görüntüsünü `ada-<ad>` adıyla `public/img` içine koy.
-4. Adanın girişteki yerini `src/components/Hero.js`, kapanıştaki yerini `src/components/Contact.js` tablosuna yaz.
+2. Projeyi `src/data/projects.js` listesine ekle. Girişteki liste, proje sayfası, site haritası ve yapılandırılmış veri buradan üretilir.
+3. Yeni bir renk gerekiyorsa `src/app/globals.css` içine `[data-tone="..."]` olarak yaz.
+4. Ana sayfadaki bölümünü `src/components/rooms/` içinde kur ve `src/app/page.js` içindeki `ROOMS` listesine ekle.
 
 ## Yayınlama
 

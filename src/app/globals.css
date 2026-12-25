@@ -7,58 +7,111 @@
 }
 
 :root {
-  /* Hareketin durak değerleri; ScrollMotion kaydırdıkça bunları günceller */
-  --in: 1;
-  --t: 1;
-  --p: 0.5;
-  --night: #14133a;
-  --paper: #ffffff;
-  --gutter: clamp(1.25rem, 5vw, 5.5rem);
-  --wide: 84rem;
-  --step-1: clamp(1.06rem, 1rem + 0.3vw, 1.25rem);
-  --step-2: clamp(1.35rem, 1.1rem + 1vw, 2rem);
-  --step-4: clamp(2.7rem, 1.6rem + 5.2vw, 6.5rem);
-  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --glide: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --sis: #dde3e3;
+  --petrol: #0f2a33;
+  --murdum: #7d2c4a;
+
+  --ground: var(--sis);
+  --ink: var(--petrol);
+  --accent: var(--murdum);
+  /* Yazının zemine göre yumuşatılmış tonları */
+  --ink-2: color-mix(in oklab, var(--ink) 74%, var(--ground));
+  --line: color-mix(in oklab, var(--ink) 22%, var(--ground));
+
+  --gutter: clamp(1.25rem, 4.5vw, 5rem);
+  --room: clamp(5rem, 11vw, 10rem);
+  --frame: clamp(0.75rem, 1.1vw, 1.125rem);
+
+  --text-s: 0.9375rem;
+  --text-m: clamp(1.0625rem, 1rem + 0.22vw, 1.1875rem);
+  --text-l: clamp(1.25rem, 1.08rem + 0.8vw, 1.75rem);
+  --text-xl: clamp(2.75rem, 1.5rem + 5vw, 6.25rem);
+
+  --glide: cubic-bezier(0.2, 0.75, 0.15, 1);
 }
 
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  background: #1668dc;
+  background: var(--ground);
 }
 
 body {
-  position: relative;
-  font-family: var(--font-body), system-ui, sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  color: var(--night);
+  font-family: var(--font-site), system-ui, sans-serif;
+  font-size: var(--text-m);
+  line-height: 1.55;
+  color: var(--ink);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Yazı rengi, bölümün gökyüzüne göre değişir */
-[data-ink="dark"] {
-  --ink: var(--night);
-  --ink-soft: rgb(20 19 58 / 0.8);
-  --line: rgb(20 19 58 / 0.22);
-}
-[data-ink="light"] {
-  --ink: #fff;
-  --ink-soft: rgb(255 255 255 / 0.84);
-  --line: rgb(255 255 255 / 0.26);
-}
-[data-ink] {
+/* Renk veren her alan yazı tonlarını kendi zemininden yeniden hesaplar */
+[data-tone] {
+  --ink-2: color-mix(in oklab, var(--ink) 76%, var(--ground));
+  --line: color-mix(in oklab, var(--ink) 24%, var(--ground));
+  background: var(--ground);
   color: var(--ink);
 }
+/* Proje sayfasında renk köke de yazılır: üst çubuk ve tarayıcının kenarları da aynı renge geçer */
+[data-tone="sis"] {
+  --ground: var(--sis);
+  --ink: var(--petrol);
+  --accent: var(--murdum);
+}
+[data-tone="petrol"] {
+  --ground: var(--petrol);
+  --ink: #e6eceb;
+  --accent: #e2a9bd;
+}
+:root:has(main[data-tone="gece"]),
+[data-tone="gece"] {
+  --ground: #0d1118;
+  --ink: #eef0f0;
+  --accent: #d9b872;
+}
+:root:has(main[data-tone="pirinc"]),
+[data-tone="pirinc"] {
+  --ground: #d5b168;
+  --ink: #161c1e;
+  --accent: #161c1e;
+}
+:root:has(main[data-tone="nane"]),
+[data-tone="nane"] {
+  --ground: #e4f1e9;
+  --ink: #11291e;
+  --accent: #0b7a48;
+}
+:root:has(main[data-tone="lacivert"]),
+[data-tone="lacivert"] {
+  --ground: #18163a;
+  --ink: #f3f2fb;
+  --accent: #ffd23f;
+}
+:root:has(main[data-tone="kagit"]),
+[data-tone="kagit"] {
+  --ground: #c9d0d8;
+  --ink: #141d3f;
+  --accent: #141d3f;
+}
 
+/* Kesimli başlık yazısı: Commissioner'ın FLAR ve VOLM eksenleri uçları taş yazıt gibi genişletir */
 h1,
 h2,
+.display {
+  font-weight: 560;
+  font-variation-settings: "FLAR" 100, "VOLM" 100;
+  letter-spacing: -0.028em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+h2 {
+  font-size: var(--text-xl);
+}
 h3 {
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-weight: 800;
-  line-height: 1;
+  font-size: var(--text-l);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
   text-wrap: balance;
 }
 
@@ -68,6 +121,8 @@ p {
 
 a {
   color: inherit;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
 }
 
 button {
@@ -79,66 +134,45 @@ button {
   touch-action: manipulation;
 }
 
-img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-
 ul,
 ol {
   list-style: none;
 }
 
+img,
+video,
+canvas {
+  display: block;
+}
+
 :focus-visible {
-  outline: 3px solid var(--ink, var(--night));
-  outline-offset: 4px;
-  border-radius: 6px;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
 }
 
 ::selection {
-  background: #ffd84a;
-  color: var(--night);
+  background: var(--accent);
+  color: var(--ground);
 }
 
-dialog {
-  margin: auto;
-  border: 0;
-  color: inherit;
-}
-
-body:has(dialog[open]) {
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-/* Sabitlenen sahnesi olmayan ekranlarda (telefon, basık pencere) parçalar ekrana girdikçe yerine
-   oturur. Yalnızca transform ve opacity: kaydırmayı yavaşlatmaz. data-motion yoksa hepsi görünür. */
-@media (max-width: 59.99rem), (max-height: 34rem) {
-  [data-motion] [data-reveal] {
-    transition:
-      opacity 0.5s var(--glide),
-      transform 0.9s var(--glide);
-    transition-delay: calc(var(--i, 0) * 70ms);
-  }
-  [data-motion] [data-reveal="pop"] {
-    transition-timing-function: var(--glide), var(--spring);
-  }
-  [data-motion] [data-reveal]:not([data-seen]) {
-    opacity: 0;
-    transform: translate3d(0, 2.75rem, 0);
-  }
-  [data-motion] [data-reveal="side"]:not([data-seen]) {
-    transform: translate3d(-3.5rem, 0, 0);
-  }
-  [data-motion] [data-reveal="open"]:not([data-seen]) {
-    transform: translate3d(-0.5rem, 0, 0) scaleX(0.5);
-  }
-  [data-motion] [data-reveal="swing"]:not([data-seen]) {
-    transform: translate3d(5.5rem, 1.5rem, 0) rotate(5deg);
-  }
-  [data-motion] [data-reveal="pop"]:not([data-seen]) {
-    transform: scale(0.7);
-  }
+/* Sayfalar arasında proje başlığı yer değiştirir, geri kalanı sakince erir */
+::view-transition-group(.title) {
+  animation-duration: 520ms;
+  animation-timing-function: var(--glide);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -149,7 +183,14 @@ body:has(dialog[open]) {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

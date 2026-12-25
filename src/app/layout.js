@@ -1,26 +1,15 @@
-import { Archivo, Forum, Grandstander, Onest, Vollkorn_SC } from "next/font/google";
+import { Commissioner } from "next/font/google";
+import Header from "@/components/Header";
 import { profile } from "@/data/profile";
 import { site } from "@/data/site";
 import "./globals.css";
 
-// Site başlıkları Archivo (genişliği hareketle değişebilen bir yazı tipi), metinler Onest.
-const displayFont = Archivo({
-  variable: "--font-display",
+// Tek yazı tipi: metinde sade, başlıkta FLAR ve VOLM eksenleriyle kesimli.
+const siteFont = Commissioner({
+  variable: "--font-site",
   subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
+  axes: ["FLAR", "VOLM"],
 });
-
-const bodyFont = Onest({
-  variable: "--font-body",
-  subsets: ["latin", "latin-ext"],
-});
-
-// Bu oyunların başlıkları kendi dünyalarının yazı tipiyle yazılır.
-const forum = Forum({ variable: "--font-karayel", weight: "400", subsets: ["latin", "latin-ext"], preload: false });
-const vollkorn = Vollkorn_SC({ variable: "--font-kor", weight: "900", subsets: ["latin", "latin-ext"], preload: false });
-const grandstander = Grandstander({ variable: "--font-adaluna", weight: "800", subsets: ["latin", "latin-ext"], preload: false });
-
-const FONT_VARIABLES = [displayFont, bodyFont, forum, vollkorn, grandstander].map((font) => font.variable).join(" ");
 
 const { google, bing } = site.verification;
 
@@ -71,13 +60,15 @@ export const metadata = {
   },
 };
 
-// Mobil tarayıcı çubuğu sabah göğüyle aynı renkte
-export const viewport = { themeColor: "#1668dc" };
+export const viewport = { themeColor: "#dde3e3" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="tr" className={FONT_VARIABLES} data-scroll-behavior="smooth">
-      <body>{children}</body>
+    <html lang="tr" className={siteFont.variable} data-scroll-behavior="smooth">
+      <body>
+        <Header />
+        {children}
+      </body>
     </html>
   );
 }

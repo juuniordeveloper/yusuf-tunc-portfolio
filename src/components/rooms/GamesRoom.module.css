@@ -1,0 +1,103 @@
+.pair {
+  --shift: 8vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: max(100svh, 42rem);
+  padding: 0;
+}
+.pair[data-active="1"] {
+  --shift: -8vw;
+}
+
+.game {
+  display: flex;
+  align-items: flex-end;
+}
+/* İki film de sahnenin %64'ü kadar; aradaki sınır kırpma çizgisiyle, yazı da onunla kayar */
+.window {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 64%;
+}
+.game:last-child .window {
+  inset: 0 0 0 auto;
+}
+.pair > .game:last-child .window {
+  z-index: 1;
+  clip-path: inset(0 0 0 calc(14vw + var(--shift)));
+  transition: clip-path 0.9s var(--glide);
+}
+/* Yazıların arkasındaki koyuluk: yan yanayken iki pencerenin üstünde tek parça, telefonda pencere başına */
+.pair::after,
+.window::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1px;
+  background: linear-gradient(to top, rgb(9 12 18 / 0.92), rgb(9 12 18 / 0.45) 36%, rgb(9 12 18 / 0) 66%);
+  pointer-events: none;
+}
+.pair::after {
+  z-index: 1;
+}
+.window::after {
+  display: none;
+}
+
+.text {
+  position: relative;
+  z-index: 2;
+  max-width: 42vw;
+  padding: 0 var(--gutter) clamp(2rem, 4vw, 3.5rem);
+}
+.text h2 {
+  font-size: clamp(2.5rem, 1.4rem + 3.6vw, 5rem);
+}
+.text p {
+  max-width: 34ch;
+  margin-top: 1rem;
+}
+.text > div {
+  margin-top: 1.5rem;
+}
+.game:last-child .text {
+  transform: translateX(var(--shift));
+  transition: transform 0.9s var(--glide);
+}
+.toggle {
+  z-index: 3;
+}
+.game:first-child .toggle {
+  right: auto;
+  left: var(--gutter);
+}
+
+@media (max-width: 60rem) {
+  .pair {
+    display: block;
+    height: auto;
+  }
+  .game {
+    position: relative;
+    height: min(86svh, 44rem);
+    overflow: clip;
+  }
+  .window,
+  .game:last-child .window,
+  .pair > .game:last-child .window {
+    inset: 0;
+    width: auto;
+    clip-path: none;
+  }
+  .pair::after {
+    display: none;
+  }
+  .window::after {
+    display: block;
+  }
+  .text {
+    max-width: none;
+  }
+  .game:last-child .text {
+    transform: none;
+  }
+}

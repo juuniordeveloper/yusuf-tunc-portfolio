@@ -1,155 +1,208 @@
-// Projeler, sayfadaki günün sırasıyla. Görseller public/img içinde: <ad>-400/800/1600.webp
-// fit: başlığın harf boyu / alan genişliği (%), tek satırda ve kelimeler alt alta dizilince.
-// play: tarayıcıda açılan canlı sürüm, source: herkese açık kaynak kodu.
+// Projeler, ana sayfadaki sırasıyla. Görseller public/img içinde: <ad>-400/800/1600.webp
+//
+// title    başlık                     kind    tek satırda ne olduğu
+// line     girişteki listede görünür  lead    bölümdeki kısa anlatım
+// cover    girişteki çerçevenin görseli
+// tone     bölümün rengi (src/app/globals.css)
+// live     açılabilen canlı sürüm     play    tarayıcıda oynanan oyun     source  herkese açık kod
+// story    proje sayfasındaki anlatım: başlık, metin ve ekranlar
 export const projects = [
   {
-    slug: "cv-olusturucu",
-    title: "CV Oluşturucu",
-    kind: "Web uygulaması",
-    year: "2026",
-    fit: [10.9, 14.2],
-    description:
-      "Formu doldurdukça CV'n gerçek A4 sayfalarda canlı olarak oluşuyor. Hesap açmak yok, sunucu yok. Bilgilerin tarayıcında kalıyor, PDF tek tıkla iniyor.",
-    highlights: [
-      "Modern, Klasik, Minimal, Kurumsal ve Zaman Çizelgesi şablonları",
-      "Sayfa sonlarını akıllıca bölen canlı A4 önizleme",
-      "Tıklanabilir linkli PDF ve ATS uyumlu yazdırma",
-      "4 dil, açık ve koyu tema",
-    ],
-    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Zod", "jsPDF", "Vitest"],
-    shots: [
-      { name: "cv-modern", label: "Modern", alt: "CV Oluşturucu'da Modern şablon: solda form, sağda canlı A4 önizleme" },
-      { name: "cv-kurumsal", label: "Kurumsal", alt: "Aynı CV, Kurumsal şablonla" },
-      { name: "cv-zaman", label: "Zaman Çizelgesi", alt: "Aynı CV, Zaman Çizelgesi şablonuyla" },
-    ],
-    source: "https://github.com/juuniordeveloper/cv-olusturucu",
-  },
-  {
-    slug: "adaluna",
-    title: "Adaluna",
-    kind: "3B birleştirme oyunu",
-    year: "2026",
-    fit: [24.3, 24.1],
-    description:
-      "Eşyaları birleştirerek terk edilmiş bir adayı yeniden canlandırdığın sakin bir oyun. Her yeni yapıyla ada büyüyor, sakinleri geri dönüyor ve gün geceye kavuşuyor.",
-    highlights: [
-      "5 bölgede onarılacak 22 yer",
-      "Birleştirilecek 44 eşya ve 5 üretici",
-      "Kendi istekleri olan 6 hayvan karakter",
-      "Türkçe, İngilizce, Fransızca ve İspanyolca; internetsiz de çalışıyor",
-    ],
-    tech: ["Three.js", "JavaScript", "Web Audio", "esbuild"],
-    shots: [
-      { name: "adaluna-oyun", alt: "Adaluna: turkuaz denizin ortasında onarılmış ada ve birleştirme tahtası" },
-      { name: "adaluna-tahta", alt: "Adaluna: eşyalarla dolu birleştirme tahtası" },
+    slug: "halil-ibrahim-demir",
+    title: "Halil İbrahim Demir",
+    kind: "Kişisel site",
+    tone: "gece",
+    cover: "hid-koridor",
+    line: "Kapısından girilen bir site",
+    lead: "Kapı açılıyor, 3B bir galeri koridorunda yürüyorsun. Koridorun sonunda dünya küresi, Türkiye'nin seçim haritası ve gün batımında Diyarbakır var.",
+    tech: ["Next.js", "React", "Three.js"],
+    live: "https://hidhalilibrahimdemir.com",
+    story: [
+      {
+        title: "Menü yerine koridor",
+        text: "Biyografi, ziyaretler ve gündem aynı binanın duvarlarında asılı. Kaydırdıkça ilerliyorsun, yaklaştığın çerçevenin yazısı yanında beliriyor. Acelesi olan üstteki menüden istediği bölüme atlıyor.",
+        shots: ["hid-koridor", "hid-isik"],
+      },
+      {
+        title: "Küreden şehre tek hareket",
+        text: "Dünya dönerek yaklaşıyor, Türkiye haritaya dönüşüyor. Harita milletvekili dağılımını yıllara göre gösteriyor ve iki seçimi karşılaştırabiliyor.",
+        shots: ["hid-dunya", "hid-harita"],
+      },
+      {
+        title: "Son durak: Dicle",
+        text: "İletişim formu, Dicle kıyısında gün batımının üstünde açılıyor. Surlar, köprü ve su da üç boyutlu bir sahne; ışıklar suda titreşiyor.",
+        shots: ["hid-sehir"],
+      },
     ],
   },
   {
-    slug: "anit-ustasi",
-    title: "Anıt Ustası",
-    kind: "3B yapboz oyunu",
+    slug: "ricam-var",
+    title: "Ricam Var",
+    kind: "Otel istek sistemi",
     year: "2026",
-    fit: [14.3, 24.1],
-    description:
-      "Dünyanın tarihi yapılarını parça parça, doğru sırayla yeniden kuruyorsun. Göbeklitepe'den Tac Mahal'e 41 eser, kendi çevresiyle birlikte modellendi.",
-    highlights: [
-      "7 kıtadan 41 eser ve ülke sınırlı bir dünya haritası",
-      "Gece gündüz döngüsü, ortam sesleri ve bitiş sinematiği",
-      "Meydan okuma modu ve bilgi kartı koleksiyonu",
-      "Türkçe, İngilizce, İtalyanca ve İspanyolca",
+    tone: "pirinc",
+    cover: "rv-oda",
+    line: "Odadaki QR'dan resepsiyona",
+    lead: "Misafir odadaki QR kodu okutup havlu istiyor, yemek söylüyor, spa saati ayırtıyor. İstek otelin paneline düşüyor, onay misafirin telefonuna dönüyor.",
+    tech: ["Next.js", "TypeScript", "SQLite", "Drizzle", "Three.js"],
+    story: [
+      {
+        title: "Uygulama yok, hesap yok",
+        text: "QR kod doğrudan odanın sayfasını açıyor. İlk istekte girişte verilen altı haneli kod bir kez soruluyor, böylece eski misafir istek gönderemiyor. İsim, kimlik ya da telefon istenmiyor. Ekranlar Türkçe, İngilizce ve Arapça.",
+        shots: ["rv-oda", "rv-istek", "rv-zil"],
+      },
+      {
+        title: "Her istek doğru ekipte",
+        text: "Mutfak yemekleri, kat hizmetleri havluyu, spa kendi saatlerini görüyor. Yeni istek zil sesiyle geliyor; onaylanıyor, notla yanıtlanıyor ya da tamamlanıyor.",
+        shots: ["rv-panel-yeni"],
+      },
+      {
+        title: "Son yeri iki kişi alamaz",
+        text: "Fiyat ve boş yer sunucuda, yazma kilidi içinde hesaplanıyor. Çıkış yapılınca misafirin telefonlarındaki oturumlar da kapanıyor. Panelde günlük program, oda hesabı, rapor ve yazdırılabilir QR kartları var.",
+        shots: ["rv-tanitim"],
+      },
     ],
-    tech: ["Three.js", "JavaScript", "Web Audio", "CSS"],
-    shots: [
-      { name: "anit-sahne-tacmahal", alt: "Anıt Ustası: Yamuna kıyısında Tac Mahal bölümü" },
-      { name: "anit-sahne-parthenon", alt: "Anıt Ustası: Akropolis'te Parthenon bölümü" },
-      { name: "anit-menu", alt: "Anıt Ustası: kıtalara ayrılmış bölüm kartları" },
+  },
+  {
+    slug: "dokum",
+    title: "Döküm",
+    kind: "Veri analiz aracı",
+    year: "2026",
+    tone: "nane",
+    cover: "dk-pano",
+    line: "Excel'e Türkçe soru",
+    lead: "Excel ya da CSV dosyanı bırakıp merak ettiğini yazıyorsun, cevap grafiğiyle geliyor. Bir milyon satır bile tarayıcının içinde, milisaniyelerle süzülüyor.",
+    tech: ["Next.js", "TypeScript", "DuckDB-WASM", "d3", "Claude API"],
+    source: "https://github.com/juuniordeveloper/frontend-portfolyo-projeleri",
+    story: [
+      {
+        title: "Dosya bilgisayardan çıkmıyor",
+        text: "Veritabanı motoru tarayıcının içinde, ayrı bir iş parçacığında çalışıyor. Hesap yok, yükleme yok. Türkçe Excel'in virgüllü sayılarını, noktalı tarihlerini ve eski harf kodlamasını kendisi çözüyor.",
+        shots: ["dk-pano"],
+      },
+      {
+        title: "Cevabın hesabını da veriyor",
+        text: "Soru önce küçük bir plana çevriliyor, plan gerçek sütunlarla karşılaştırılıyor, sonra SQL'e dönüyor. Her kartta grafik, tablo ve çalışan SQL yan yana. Dosyadaki bir yazı sorguya karışamıyor.",
+        shots: ["dk-sql", "dk-koyu"],
+      },
+      {
+        title: "Bağlantıyla paylaşılan rapor",
+        text: "Raporun cevapları bağlantının içinde taşınıyor, sunucuya hiç gitmiyor. Pano telefonda, klavyeyle ve koyu temada da aynı işi görüyor.",
+        shots: ["dk-telefon", "dk-tanitim"],
+      },
     ],
   },
   {
     slug: "kahve-ortami",
     title: "Kahve Ortamı",
-    kind: "QR ile sipariş sistemi",
+    kind: "Kafe sipariş sistemi",
     year: "2026",
-    fit: [11.5, 22.8],
-    description:
-      "Masadaki QR kodu okut, siparişini ver, yerinden kalkma. Sipariş anında baristanın ekranına düşüyor. Kahve hazır olunca telefonun çalıyor, titriyor ve ekranı yeşile dönüyor.",
-    highlights: [
-      "Barista ekranı, menü yönetimi ve günlük özet",
-      "Her masaya özel, imzalı QR kod",
-      "Canlı bağlantıyla anında güncellenen sipariş durumu",
-      "Fiyatlar sunucuda hesaplanıyor, sipariş sıklığı sınırlı",
-    ],
-    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Zod", "Server-Sent Events"],
-    shots: [
-      { name: "kahve-panel", alt: "Kahve Ortamı: yeni, hazırlanan ve hazır siparişlerin barista ekranı" },
-      { name: "kahve-tanitim", alt: "Kahve Ortamı: tanıtım sayfası, Sıra yok. Sadece kahve." },
+    tone: "lacivert",
+    cover: "kahve-hazirlaniyor",
+    line: "Kuyruğa girmeden kahve",
+    lead: "Masadaki QR kodu okutup siparişini veriyorsun. Kahven hazır olunca telefonun çalıyor, titriyor ve ekranı yeşile dönüyor.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Server-Sent Events"],
+    story: [
+      {
+        title: "Menüden bankoya",
+        text: "Her masanın kendi imzalı QR kodu var. Sipariş gönderilince numara veriliyor ve ekran, kahvenin hangi aşamada olduğunu canlı gösteriyor.",
+        shots: ["kahve-menu", "kahve-sepet", "kahve-hazir"],
+      },
+      {
+        title: "Baristanın tek ekranı",
+        text: "Siparişler yeni, hazırlanıyor ve teslim bekliyor diye üç sütunda akıyor. Günün özeti ve en yoğun saat hemen altında, tükenen ürün menüde tek dokunuşla işaretleniyor.",
+        shots: ["kahve-panel"],
+      },
+      {
+        title: "Fiyat telefona güvenmiyor",
+        text: "Tutar her zaman sunucuda, menüden hesaplanıyor. Masa numarası doğrulanıyor, aynı cihazdan art arda gelen siparişler sınırlanıyor.",
+        shots: ["kahve-tanitim"],
+      },
     ],
   },
   {
-    slug: "kirmizi-buton",
-    title: "Kırmızı Buton",
-    kind: "Tıklama oyunu",
+    slug: "cv-olusturucu",
+    title: "CV Oluşturucu",
+    kind: "Belge editörü",
     year: "2026",
-    fit: [11.9, 22.9],
-    description:
-      "Ortada bir buton var ve basmamak elde değil. Güçlü Parmak'la başlıyor, Kara Delik'le bitiyor. Buradaki de basılıyor, dene.",
-    highlights: [
-      "Güçlü Parmak'tan Kara Delik'e 12 üretici",
-      "Kombo çarpanı ve kaçırılmaması gereken altın parıltı",
-      "Araştırmalar, kilometre taşları ve gizli başarımlar",
-      "Kütüphane yok: saf JavaScript, Canvas ve Web Audio",
+    tone: "kagit",
+    cover: "cv-kurumsal",
+    line: "Aynı bilgi, beş ayrı kâğıt",
+    lead: "Formu doldurdukça CV gerçek A4 sayfalarda oluşuyor. Şablon değişiyor, bilgiler yerinde kalıyor. Her şey tarayıcıda saklanıyor, PDF tek tıkla iniyor.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "jsPDF"],
+    source: "https://github.com/juuniordeveloper/cv-olusturucu",
+    story: [
+      {
+        title: "Önizleme, çıktının kendisi",
+        text: "Sayfalar PDF'te nasıl bölünecekse ekranda da öyle bölünüyor. Bir madde ortadan kesilmiyor, başlık kendi metninden ayrılmıyor.",
+        shots: ["cv-uygulama"],
+      },
+      {
+        title: "Beş şablon, dört dil",
+        text: "Modern, Klasik, Minimal, Kurumsal ve Zaman Çizelgesi arasında veri kaybetmeden geçiliyor. Arayüz, başlıklar ve tarihler Türkçe, İngilizce, İspanyolca ve İtalyanca.",
+        shots: ["cv-modern", "cv-klasik", "cv-zaman"],
+      },
     ],
-    tech: ["JavaScript", "Canvas", "Web Audio", "CSS"],
-    shots: [
-      { name: "buton-sahne", alt: "Kırmızı Buton: butonun çevresinde büyüyen makineler" },
-      { name: "buton-kombo", alt: "Kırmızı Buton: 40'lık kombo anı" },
-    ],
-  },
-  {
-    slug: "kor-kalesi",
-    title: "Kor Kalesi",
-    kind: "3B kule savunma",
-    year: "2026",
-    fit: [16.2, 26.5],
-    description:
-      "Yanardağın içinde tek bir kule ve tek bir can. Lavın üstündeki yollara silahlarını kur, her üç bölümde bir kart seç ve Kıyamet Lordu gelene kadar dayan.",
-    highlights: [
-      "Birleşerek oyunu değiştiren 32 kart",
-      "3. seviyede iki ayrı yola ayrılan silahlar",
-      "Modeller, dokular ve sesler tamamen koddan",
-      "Dengeyi sınayan bot, 6 dil ve Android sürümü",
-    ],
-    tech: ["Three.js", "JavaScript", "Vite", "Capacitor", "node:test"],
-    shots: [
-      { name: "kor-savas", alt: "Kor Kalesi: lav yollarında ejderhalara ateş eden silahlar" },
-      { name: "kor-baslik", alt: "Kor Kalesi: yanardağın önünde açılış ekranı" },
-      { name: "kor-ejder", alt: "Kor Kalesi: Kıyamet Lordu'nun geldiği an" },
-    ],
-    play: "https://juuniordeveloper.github.io/tower-defense/",
-    source: "https://github.com/juuniordeveloper/tower-defense",
   },
   {
     slug: "karayel",
     title: "Karayel",
     kind: "Hikâyeli korku oyunu",
     year: "2026",
-    fit: [28.6, 28.6],
-    description:
-      "1985, Kuzgun Adası. Fenerin yeni bekçisi sensin ve lamba yedi gece boyunca yanık kalmalı. Sudan çıkanlar ışığı sevmiyor.",
-    highlights: [
-      "7 gece, bir batık ve 2 farklı son",
-      "Her biri ayrı kuralla avlanan 6 düşman",
-      "Tek bir model, görsel ya da ses dosyası yok; hepsi kodla üretiliyor",
-      "42 bin ot yaprağı, hacimsel fener ışığı ve 3B ses",
-    ],
+    tone: "gece",
+    cover: "karayel-fener",
+    line: "Yedi gece, tek bir lamba",
+    lead: "1985, Kuzgun Adası. Fenerin yeni bekçisi sensin ve lamba yedi gece yanık kalmalı.",
     tech: ["Three.js", "GLSL", "Web Audio", "JavaScript"],
-    shots: [
-      { name: "karayel-kar", alt: "Karayel: kar altında yanan fener" },
-      { name: "karayel-cocuk", alt: "Karayel: karanlıkta bekleyen çocuk" },
-      { name: "karayel-son-gece", alt: "Karayel: son gecede fırtına" },
-      { name: "karayel-meltem", alt: "Karayel: Meltem batığının içi" },
-    ],
     play: "https://juuniordeveloper.github.io/karayel/",
     source: "https://github.com/juuniordeveloper/karayel",
+    story: [
+      {
+        title: "Hiç hazır dosya yok",
+        text: "Oyunda tek bir görsel, model ya da ses dosyası bulunmuyor. Canavarlar, deniz, fırtına ve müzik açılışta kodla üretiliyor.",
+        shots: ["karayel-kar", "karayel-son-gece"],
+      },
+      {
+        title: "Altı düşman, altı kural",
+        text: "Biri yalnızca bakmadığında yürüyor, biri göremiyor ama her adımını duyuyor. El feneri silah, tuz sığınak, lamba tek güvence.",
+        shots: ["karayel-cocuk", "karayel-meltem"],
+      },
+    ],
+  },
+  {
+    slug: "kor-kalesi",
+    title: "Kor Kalesi",
+    kind: "3B kule savunma oyunu",
+    year: "2026",
+    tone: "gece",
+    cover: "kor-kule",
+    line: "Yanardağın içinde tek kule",
+    lead: "Tek kule, tek can. Lavın üstündeki yollara silahlarını kur, kartlarını seç, dayan.",
+    tech: ["Three.js", "JavaScript", "Vite", "Capacitor"],
+    play: "https://juuniordeveloper.github.io/tower-defense/",
+    source: "https://github.com/juuniordeveloper/tower-defense",
+    story: [
+      {
+        title: "Her oyun baştan",
+        text: "Üç bölümde bir kart seçiliyor, 32 kart birbiriyle birleşip oyunu değiştiriyor. On beş silahın her biri üçüncü seviyede iki yola ayrılıyor.",
+        shots: ["kor-savas", "kor-ejder"],
+      },
+      {
+        title: "Dengeyi bir bot sınıyor",
+        text: "Oyunun kuralları görüntüden ayrı çalışıyor, bu yüzden bir bot oyunu ekransız oynayıp nerede yenildiğini raporluyor. Altı dilde, tarayıcıda ve Android'de açılıyor.",
+        shots: ["kor-baslik"],
+      },
+    ],
   },
 ];
+
+export const findProject = (slug) => projects.find((project) => project.slug === slug);
+
+/** Sıradaki proje; sonuncudan sonra başa döner. */
+export const nextProject = (slug) => {
+  const index = projects.findIndex((project) => project.slug === slug);
+  return projects[(index + 1) % projects.length];
+};
+
+/** Projenin sitede kullanılan bütün ekranları, tekrarsız. */
+export const shotsOf = (project) => [...new Set([project.cover, ...project.story.flatMap((part) => part.shots)])];

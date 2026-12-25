@@ -1,87 +1,71 @@
-import DaySection from "./DaySection";
-import Island from "./Island";
-import ElasticName from "./ui/ElasticName";
-import Pic from "./ui/Pic";
-import { profile } from "@/data/profile";
-import { projects } from "@/data/projects";
+"use client";
+
+import Picture, { ratioOf } from "@/components/Picture";
+import { useInView, useSteps } from "@/lib/motion";
 import styles from "./Hero.module.css";
 
-// x, y: merkezin yüzde konumu, w: genişlik (vw), m: dar ekrandaki aynı değerler.
-// depth: yakınlık. Yakındakiler imlece ve kaydırmaya daha çok tepki verir.
-const ISLANDS = {
-  adaluna: { x: 71, y: 62, w: 39, m: [50, 56, 84], depth: 0.75 },
-  karayel: { x: 90, y: 28, w: 17.5, m: [82, 37, 38], depth: 0.4 },
-  "kor-kalesi": { x: 48, y: 78, w: 17.5, m: [19, 69.5, 42], depth: 1.05 },
-  "anit-ustasi": { x: 64, y: 21, w: 15, m: [47, 35, 30], depth: 0.2 },
-  "kahve-ortami": { x: 92, y: 82, w: 17.5, m: [83, 69.5, 40], depth: 1.25 },
-  "kirmizi-buton": { x: 36, y: 61, w: 11, m: [51, 73, 24], depth: 0.6 },
-  "cv-olusturucu": { x: 51, y: 45, w: 12, m: [14, 41, 30], depth: 0.35 },
-};
+const HOLD_MS = 4200;
+const LETTERS = ["Yusuf", "Tunç"];
 
-// Adaların önünden ve arkasından geçen büyük bulutlar
-const CLOUDS = [
-  { name: "bulut1", x: 4, y: 63, w: 22, m: [8, 45, 60], depth: 0.5, back: true },
-  { name: "bulut3", x: 95, y: 52, w: 25, m: [92, 48, 62], depth: 0.7, back: true },
-  { name: "bulut2", x: 77, y: 33, w: 19, depth: 0.4, back: true },
-  { name: "bulut2", x: 14, y: 104, w: 44, depth: 1.9 },
-  { name: "bulut1", x: 58, y: 110, w: 40, depth: 2.3 },
-  { name: "bulut3", x: 101, y: 106, w: 38, depth: 2.1 },
-];
+/**
+ * Giriş: tek bir çerçeve, projelerin gerçek ekranları arasında biçim değiştirir.
+ * Soldaki liste aynı zamanda içindekiler; üzerine gelinen proje çerçeveye gelir.
+ */
+export default function Hero({ lead, projects }) {
+  const [ref, { inView }] = useInView(0.2);
+  const { now, before, playing, auto, go, toggle } = useSteps(projects.length, HOLD_MS, inView);
+  const current = projects[now];
 
-const place = ({ x, y, w, m = [x, y, w * 2.1], depth }) => ({
-  "--x": x,
-  "--y": y,
-  "--w": w,
-  "--mx": m[0],
-  "--my": m[1],
-  "--mw": m[2],
-  "--depth": depth,
-});
-
-function Clouds({ back = false }) {
-  return CLOUDS.filter((cloud) => Boolean(cloud.back) === back).map((cloud) => (
-    <span key={`${cloud.name}-${cloud.x}`} className={`${styles.item} ${styles.cloud}`} style={place(cloud)} aria-hidden="true">
-      <Pic name={cloud.name} sizes="(max-width: 48rem) 90vw, 44vw" loading="eager" />
-    </span>
-  ));
-}
-
-/** Giriş: isim gökyüzünde, yedi ada havada. Kaydırdıkça adaların arasından uçulur. */
-export default function Hero() {
   return (
-    <DaySection id="giris" className={styles.hero} data-track="">
-      <div className={styles.back}>
-        <Clouds back />
-        <ElasticName name={profile.name} className={styles.name} />
-      </div>
-      <div className={styles.front} data-pin="">
-        {projects.map(({ slug, title, kind }) => (
-          <Island
-            key={slug}
-            as="a"
-            slug={slug}
-            slot="hero"
-            depth={ISLANDS[slug].depth}
-            href={`#${slug}`}
-            className={`${styles.item} ${styles.link}`}
-            style={place(ISLANDS[slug])}
-            aria-label={`${title}, ${kind}`}
-            priority
-            sizes={`(max-width: 48rem) ${Math.round(ISLANDS[slug].m[2] * 1.5)}vw, ${Math.round(ISLANDS[slug].w * 1.5)}vw`}
-          >
-            <span className={styles.tag} aria-hidden="true">
-              {title}
-            </span>
-          </Island>
+    <section className={styles.hero} data-tone="sis" ref={ref}>
+      <h1 className={styles.name} aria-label="Yusuf Tunç, front-end geliştirici">
+        {LETTERS.map((word, w) => (
+          <span key={word} className={styles.word} aria-hidden="true">
+            {[...word].map((letter, i) => (
+              <span key={i} style={{ "--i": w * 5 + i }}>
+                {letter}
+              </span>
+            ))}
+          </span>
         ))}
-        <Clouds />
-        <div className={styles.lead}>
-          <p>{profile.lead}</p>
-          <a className={styles.go} href="#hakkimda">
-            Günü başlat
-          </a>
-        </div>
+      </h1>
+
+      <div className={styles.text}>
+        <p className={styles.lead}>{lead}</p>
+        <ol className={styles.list} id="projeler" style={{ "--hold": `${HOLD_MS}ms` }}>
+          {projects.map((project, index) => (
+            <li key={project.slug} data-now={index === now} data-playing={playing}>
+              <a href={`#${project.slug}`} onPointerEnter={(event) => event.pointerType === "mouse" && go(index)} onFocus={() => go(index)}>
+                <span>{project.title}</span>
+                <span className={styles.kind}>{project.kind}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
       </div>
-    </DaySection>
+
+      <div className={styles.stage}>
+        <a className={styles.frame} href={`#${current.slug}`} tabIndex={-1} aria-hidden="true">
+          <span className={styles.window} data-first={before === null} style={{ "--ratio": ratioOf(current.cover) }}>
+          {projects.map((project, index) => (
+            <span
+              key={project.slug}
+              className={styles.shot}
+              data-state={index === now ? "now" : index === before ? "before" : "away"}
+              style={{ "--ratio": ratioOf(project.cover) }}
+            >
+              <Picture name={project.cover} sizes={ratioOf(project.cover) < 1 ? "24rem" : "(max-width: 60rem) 92vw, 60vw"} priority={index === 0} />
+            </span>
+          ))}
+          </span>
+        </a>
+        <p className={styles.caption}>
+          <span>{current.line}</span>
+          <button type="button" onClick={toggle}>
+            {auto ? "Durdur" : "Oynat"}
+          </button>
+        </p>
+      </div>
+    </section>
   );
 }

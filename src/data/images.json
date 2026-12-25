@@ -1,146 +1,43 @@
 {
-  "bulut1": [
-    962,
-    436
-  ],
-  "bulut3": [
-    968,
-    448
-  ],
-  "bulut2": [
-    1062,
-    309
-  ],
-  "karayel-meltem": [
-    1600,
-    900
-  ],
-  "karayel-son-gece": [
-    1440,
-    810
-  ],
-  "karayel-cocuk": [
-    1600,
-    900
-  ],
-  "kor-savas": [
-    1600,
-    1000
-  ],
-  "kor-ejder": [
-    1600,
-    1000
-  ],
-  "karayel-kar": [
-    1440,
-    810
-  ],
-  "kor-baslik": [
-    1600,
-    1000
-  ],
-  "adaluna-tahta": [
-    1280,
-    720
-  ],
-  "buton-kombo": [
-    1600,
-    1000
-  ],
-  "buton-sahne": [
-    1600,
-    1000
-  ],
-  "adaluna-oyun": [
-    1600,
-    1000
-  ],
-  "kahve-menu": [
-    860,
-    1760
-  ],
-  "kahve-hazirlaniyor": [
-    860,
-    1760
-  ],
-  "kahve-hazir": [
-    860,
-    1760
-  ],
-  "kahve-panel": [
-    1600,
-    1000
-  ],
-  "cv-kurumsal": [
-    1600,
-    1000
-  ],
-  "cv-modern": [
-    1600,
-    1000
-  ],
-  "kahve-tanitim": [
-    1600,
-    930
-  ],
-  "cv-zaman": [
-    1600,
-    1000
-  ],
-  "anit-menu": [
-    1600,
-    1000
-  ],
-  "anit-sahne-parthenon": [
-    1600,
-    1000
-  ],
-  "anit-sahne-tacmahal": [
-    1600,
-    1000
-  ],
-  "ada-cv-olusturucu": [
-    1600,
-    1600
-  ],
-  "ada-adaluna": [
-    1600,
-    1600
-  ],
-  "ada-anit-ustasi": [
-    1600,
-    1600
-  ],
-  "ada-kahve-ortami": [
-    1600,
-    1600
-  ],
-  "ada-kirmizi-buton": [
-    1600,
-    1600
-  ],
-  "ada-kor-kalesi": [
-    1600,
-    1600
-  ],
-  "ada-karayel": [
-    1600,
-    1600
-  ],
-  "ada-hakkimda": [
-    1600,
-    1600
-  ],
-  "bulut1-safak": [
-    962,
-    436
-  ],
-  "bulut2-safak": [
-    1062,
-    309
-  ],
-  "bulut3-safak": [
-    968,
-    448
-  ]
+  "cv-klasik": [1588, 2246],
+  "cv-kurumsal": [1588, 2246],
+  "cv-minimal": [1588, 2246],
+  "cv-modern": [1588, 2246],
+  "cv-uygulama": [1600, 1000],
+  "cv-zaman": [1588, 2246],
+  "dk-koyu": [1600, 1075],
+  "dk-pano": [1600, 1075],
+  "dk-sql": [1600, 1075],
+  "dk-tanitim": [1600, 1000],
+  "dk-telefon": [804, 1680],
+  "hid-dunya": [1600, 900],
+  "hid-harita": [1600, 900],
+  "hid-isik": [1600, 900],
+  "hid-kapi": [1600, 900],
+  "hid-koridor": [1600, 900],
+  "hid-sehir": [1600, 900],
+  "kahve-hazir": [860, 1760],
+  "kahve-hazirlaniyor": [860, 1760],
+  "kahve-menu": [860, 1760],
+  "kahve-panel": [1600, 1000],
+  "kahve-sepet": [860, 1760],
+  "kahve-tanitim": [1600, 1000],
+  "karayel-cocuk": [1600, 900],
+  "karayel-fener": [1440, 1000],
+  "karayel-kar": [1440, 810],
+  "karayel-meltem": [1600, 900],
+  "karayel-son-gece": [1440, 810],
+  "kor-baslik": [1600, 1000],
+  "kor-ejder": [1600, 1000],
+  "kor-kule": [1440, 1000],
+  "kor-savas": [1600, 1000],
+  "rv-istek": [804, 1680],
+  "rv-oda": [804, 1680],
+  "rv-onay": [804, 1680],
+  "rv-panel-onay": [1600, 1164],
+  "rv-panel-once": [1600, 1164],
+  "rv-panel-yeni": [1600, 1164],
+  "rv-tanitim": [1600, 1164],
+  "rv-ulasti": [804, 1680],
+  "rv-zil": [804, 1680]
 }

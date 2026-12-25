@@ -2,9 +2,9 @@
 export const profile = {
   name: "Yusuf Tunç",
   role: "Front-end Geliştirici",
-  lead: "Tarayıcıda çalışan oyunlar ve işe yarayan uygulamalar yapıyorum.",
+  lead: "Oteller ve kafeler için uygulamalar, kişiler için siteler, tarayıcı için oyunlar geliştiriyorum.",
   summary:
-    "JavaScript ile başladı; Three.js ile oyunlara, Next.js ile web uygulamalarına uzandı. Karayel ve Kor Kalesi'nde modelleri, dokuları ve sesleri hazır dosyalardan değil koddan üretti.",
+    "Next.js ve TypeScript ile web uygulamaları, Three.js ile tarayıcıda çalışan 3B siteler ve oyunlar geliştiriyor. Öne çıkan işleri: Ricam Var, Döküm, Kahve Ortamı, CV Oluşturucu, Karayel, Kor Kalesi ve hidhalilibrahimdemir.com.",
   email: "ytunc1192@gmail.com",
   location: "Türkiye",
   copyrightYear: 2026,
@@ -20,15 +20,16 @@ export const socials = [
 ];
 
 export const about = {
-  title: "Küçük alıştırmalarla başladım, şimdi dünyalar kuruyorum.",
+  statement:
+    "Bir ekranı güzel yapan, arkasında doğru çalışan şeydir. İkisini birlikte kuruyorum: misafirin gördüğü düğmeyi de, iki kişi aynı anda bastığında ne olacağını da.",
   paragraphs: [
-    "JavaScript'i küçük örneklerle öğrendim. Bugün aynı dille fırtınalı bir ada, lav akan bir vadi ve sipariş alan bir kafe çalışıyor.",
-    "Oyunun kurallarını görüntüden ayırıp test ediyorum. Akıcı bir geçiş, doğru bir boşluk ve klavyeyle de çalışan bir buton en çok uğraştığım yerler.",
+    "JavaScript'i küçük alıştırmalarla öğrendim. Bugün aynı dille otel panelleri, milyon satırlık tablolar ve rüzgârlı bir ada çalışıyor.",
+    "Hazır bir kütüphaneye uzanmadan önce işin kendisini anlamaya çalışıyorum. Klavyeyle gezilebilen bir form, telefonda takılmayan bir geçiş ve yavaş bağlantıda bile açılan bir sayfa en çok uğraştığım yerler.",
   ],
 };
 
 export const skillGroups = [
-  { title: "Oyun ve 3B", items: ["Three.js", "Phaser", "Canvas", "Web Audio", "GLSL"] },
-  { title: "Web", items: ["React", "Next.js", "CSS", "Tailwind CSS", "Node.js"] },
-  { title: "Dil ve araç", items: ["JavaScript", "TypeScript", "Vite", "Vitest", "Git"] },
+  { title: "Arayüz", items: ["React", "Next.js", "TypeScript", "JavaScript", "CSS", "Tailwind CSS"] },
+  { title: "Veri ve sunucu", items: ["Node.js", "SQLite", "Drizzle", "DuckDB", "Server-Sent Events"] },
+  { title: "3B ve ses", items: ["Three.js", "GLSL", "Canvas", "Web Audio"] },
 ];

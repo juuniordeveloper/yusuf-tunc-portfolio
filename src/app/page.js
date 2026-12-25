@@ -1,30 +1,40 @@
-import JsonLd from "@/components/JsonLd";
-import Sky from "@/components/Sky";
-import World from "@/components/World";
-import ScrollMotion from "@/components/ScrollMotion";
-import DayBar from "@/components/DayBar";
-import Hero from "@/components/Hero";
 import About from "@/components/About";
-import Scene from "@/components/Scene";
 import Contact from "@/components/Contact";
-import { projects } from "@/data/projects";
+import Hero from "@/components/Hero";
+import JsonLd from "@/components/JsonLd";
+import CoffeeRoom from "@/components/rooms/CoffeeRoom";
+import DataRoom from "@/components/rooms/DataRoom";
+import GalleryRoom from "@/components/rooms/GalleryRoom";
+import GamesRoom from "@/components/rooms/GamesRoom";
+import HotelRoom from "@/components/rooms/HotelRoom";
+import PaperRoom from "@/components/rooms/PaperRoom";
+import { profile } from "@/data/profile";
+import { findProject, projects } from "@/data/projects";
+
+// Her projenin bölümü, projenin yaptığı işi gösteren kendi hareketini taşır.
+const ROOMS = [
+  [GalleryRoom, "halil-ibrahim-demir"],
+  [HotelRoom, "ricam-var"],
+  [DataRoom, "dokum"],
+  [CoffeeRoom, "kahve-ortami"],
+  [PaperRoom, "cv-olusturucu"],
+];
+const toneBefore = (index) => (index === 0 ? "sis" : findProject(ROOMS[index - 1][1]).tone);
+const GAMES = ["karayel", "kor-kalesi"].map(findProject);
 
 export default function Home() {
   return (
     <>
       <JsonLd />
-      <DayBar />
-      <Sky />
-      <World />
-      <ScrollMotion />
       <main>
-        <Hero />
-        <About />
-        {projects.map((project, index) => (
-          <Scene key={project.slug} project={project} flip={index % 2 === 1} />
+        <Hero lead={profile.lead} projects={projects} />
+        {ROOMS.map(([RoomOf, slug], index) => (
+          <RoomOf key={slug} project={findProject(slug)} under={toneBefore(index)} />
         ))}
-        <Contact />
+        <GamesRoom projects={GAMES} under={toneBefore(ROOMS.length)} />
+        <About />
       </main>
+      <Contact />
     </>
   );
 }

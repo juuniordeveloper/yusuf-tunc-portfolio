@@ -2,20 +2,17 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  min-height: 3.25rem;
-  padding: 0 1.6rem 0 1.3rem;
-  border-radius: 999px;
-  background: #fff;
-  color: var(--night);
-  font-weight: 700;
+  min-height: 3.1rem;
+  padding: 0 1.4rem 0 1.15rem;
+  border-radius: 0.6rem;
+  background: var(--ink);
+  color: var(--ground);
+  font-weight: 600;
   text-decoration: none;
-  transition: transform 0.35s var(--spring);
+  transition: background-color 0.25s;
 }
 .play:hover {
-  transform: scale(1.06);
-}
-.play:active {
-  transform: scale(0.96);
+  background: color-mix(in oklab, var(--ink) 84%, var(--ground));
 }
 
 .dialog {
@@ -23,8 +20,9 @@
   max-width: 100vw;
   height: 100dvh;
   max-height: 100dvh;
-  background: #05060f;
-  color: #fff;
+  border: 0;
+  background: #0d1118;
+  color: #eef0f0;
 }
 .dialog[open] {
   display: flex;
@@ -46,9 +44,9 @@
 }
 .head button {
   min-height: 2.75rem;
-  padding: 0 1.2rem;
-  border-radius: 999px;
-  background: #fff;
-  color: var(--night);
+  padding: 0 1.1rem;
+  border-radius: 0.6rem;
+  background: #eef0f0;
+  color: #0d1118;
   font-weight: 600;
 }

@@ -1,8 +1,0 @@
-.stars {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: clamp(17rem, 58svh, 34rem);
-  font-family: var(--font-display);
-  touch-action: pan-y;
-}

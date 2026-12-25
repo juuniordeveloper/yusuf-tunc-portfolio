@@ -1,17 +1,19 @@
 // /llms.txt içeriği: yapay zekâ araçları için sitenin kısa, düz metin özeti (llmstxt.org biçimi).
 import { profile, skillGroups } from "@/data/profile";
 import { projects } from "@/data/projects";
-import { site } from "@/data/site";
+import { absoluteUrl, site } from "@/data/site";
 import { realSocials } from "./structuredData";
 
 function projectSection(project) {
   const lines = [
-    `### ${project.title} (${project.kind}, ${project.year})`,
+    `### ${project.title} (${[project.kind, project.year].filter(Boolean).join(", ")})`,
     "",
-    project.description,
+    project.lead,
     "",
-    ...project.highlights.map((highlight) => `- ${highlight}`),
+    ...project.story.map((part) => `- ${part.title}: ${part.text}`),
     `- Teknolojiler: ${project.tech.join(", ")}`,
+    `- Ayrıntı: ${absoluteUrl(`/projeler/${project.slug}`)}`,
+    project.live && `- Canlı site: ${project.live}`,
     project.play && `- Tarayıcıda oyna: ${project.play}`,
     project.source && `- Kaynak kodu: ${project.source}`,
   ];

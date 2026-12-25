@@ -1,7 +1,7 @@
 // Arama motorları ve yapay zekâ için schema.org verisi (JSON-LD).
 // "Bu site kimin, o kişi ne yapıyor, hangi projeleri var" bilgisini makinenin okuyacağı biçimde verir.
 import { profile, skillGroups, socials } from "@/data/profile";
-import { projects } from "@/data/projects";
+import { projects, shotsOf } from "@/data/projects";
 import { site, absoluteUrl } from "@/data/site";
 import { imageUrl } from "./imageUrl";
 
@@ -45,18 +45,18 @@ function personSchema() {
 }
 
 function projectSchema(project) {
-  const url = project.play ?? project.source;
   return {
     "@type": "CreativeWork",
     name: project.title,
     genre: project.kind,
-    description: project.description,
-    dateCreated: project.year,
-    image: project.shots.map((shot) => imageUrl(shot.name)),
+    description: project.lead,
+    image: shotsOf(project).map(imageUrl),
     keywords: project.tech.join(", "),
     inLanguage: site.language,
     creator: { "@id": PERSON_ID },
-    ...(url && { url }),
+    url: absoluteUrl(`/projeler/${project.slug}`),
+    ...(project.year && { dateCreated: project.year }),
+    ...((project.live ?? project.play ?? project.source) && { sameAs: project.live ?? project.play ?? project.source }),
   };
 }
 
