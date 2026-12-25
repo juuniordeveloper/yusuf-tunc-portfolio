@@ -1,7 +1,5 @@
 .contact {
-  position: relative;
   padding: clamp(6rem, 16vh, 10rem) var(--gutter) 0;
-  overflow: clip;
 }
 .contact h2 {
   max-width: 9em;
@@ -35,35 +33,11 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem 2rem;
-  padding: 1.1rem 0 clamp(2rem, 6vh, 4rem);
+  padding: 1.1rem 0 max(1.5rem, env(safe-area-inset-bottom));
   border-top: 1px solid color-mix(in oklab, var(--ink) 25%, transparent);
   font-size: var(--text-s);
 }
 .end ul {
   display: flex;
   gap: 1.5rem;
-}
-
-.name {
-  view-timeline: --name block;
-  width: 100%;
-  height: auto;
-  margin-bottom: -4%;
-}
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .sky {
-      animation: sky linear both;
-      animation-timeline: --name;
-      animation-range: cover 0% cover 60%;
-    }
-  }
-}
-@keyframes sky {
-  from {
-    transform: translateY(16%);
-  }
-  to {
-    transform: translateY(-10%);
-  }
 }
