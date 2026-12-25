@@ -4,6 +4,7 @@ import Picture, { ratioOf } from "@/components/Picture";
 import PlayButton from "@/components/PlayButton";
 import { findProject, nextProject, projects } from "@/data/projects";
 import { imageUrl } from "@/lib/imageUrl";
+import scene from "@/components/Scene.module.css";
 import styles from "./page.module.css";
 
 export const dynamicParams = false;
@@ -45,7 +46,7 @@ function Shots({ names, title }) {
   return (
     <div className={styles.shots} data-tall={tall} style={{ "--count": names.length }}>
       {names.map((name) => (
-        <Picture key={name} name={name} alt={`${title} ekranı`} sizes={tall ? "(max-width: 60rem) 44vw, 24vw" : "(max-width: 60rem) 92vw, 60vw"} style={{ "--grow": ratioOf(name) }} />
+        <Picture key={name} name={name} alt={`${title} ekranı`} sizes={tall ? "(max-width: 60rem) 60vw, 24rem" : "(max-width: 60rem) 92vw, 92vw"} />
       ))}
     </div>
   );
@@ -65,24 +66,27 @@ export default async function ProjectPage({ params }) {
         <div className={styles.intro}>
           <p className={styles.lead}>{project.lead}</p>
           <Facts project={project} />
-          <div className={styles.links}>
+          <div className={scene.links}>
             {project.play && <PlayButton title={project.title} href={project.play} />}
             {project.live && (
-              <a className={styles.main} href={project.live} target="_blank" rel="noopener">
+              <a className={scene.main} href={project.live} target="_blank" rel="noopener">
                 Siteyi aç
               </a>
             )}
             {project.source && (
-              <a className={external === project.source && !project.play ? styles.main : styles.side} href={project.source} target="_blank" rel="noopener">
+              <a className={external === project.source && !project.play ? scene.main : scene.side} href={project.source} target="_blank" rel="noopener">
                 Kaynak kodu
               </a>
             )}
           </div>
         </div>
+        <div className={styles.cover}>
+          <Picture name={project.fill} loading="eager" />
+        </div>
       </header>
 
-      {project.story.map((part, index) => (
-        <section key={part.title} className={styles.part} data-flip={index % 2 === 1}>
+      {project.story.map((part) => (
+        <section key={part.title} className={styles.part}>
           <div className={styles.words}>
             <h2>{part.title}</h2>
             <p>{part.text}</p>
@@ -99,6 +103,7 @@ export default async function ProjectPage({ params }) {
         <Link href={`/#${project.slug}`} className={styles.back}>
           Ana sayfaya dön
         </Link>
+        <Picture name={next.fill} sizes="(max-width: 60rem) 88vw, 58vw" />
       </nav>
     </main>
   );

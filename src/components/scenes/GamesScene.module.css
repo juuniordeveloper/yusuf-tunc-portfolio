@@ -1,0 +1,90 @@
+.game,
+.panIn,
+.panOut {
+  position: absolute;
+  inset: 0;
+}
+.panOut {
+  animation-name: pan-out;
+}
+.panIn {
+  animation-name: pan-in;
+}
+@keyframes pan-out {
+  to {
+    transform: translateX(-9%) scale(1.04);
+  }
+}
+@keyframes pan-in {
+  from {
+    transform: translateX(14%) scale(1.06);
+  }
+}
+.game::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1px;
+  background: linear-gradient(to top, rgb(8 11 17 / 0.92), rgb(8 11 17 / 0.42) 42%, rgb(8 11 17 / 0.1) 78%, rgb(8 11 17 / 0.4));
+  pointer-events: none;
+}
+
+/* Kor Kalesi, Karayel'in üstüne eğik bir kenarla girer */
+.over {
+  --from: 0.1;
+  --to: 0.64;
+  animation-name: open;
+}
+@keyframes open {
+  from {
+    clip-path: polygon(82% 0, 101% 0, 101% 101%, 66% 101%);
+    animation-timing-function: ease-in-out;
+  }
+  to {
+    clip-path: polygon(24% 0, 101% 0, 101% 101%, 8% 101%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .over[inert] {
+    visibility: hidden;
+  }
+}
+
+.words {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  visibility: hidden;
+  translate: 2.5rem 0;
+  transition: opacity 0.35s, translate 0.8s var(--glide), visibility 0s 0.35s;
+}
+.words[data-now="true"] {
+  opacity: 1;
+  visibility: visible;
+  translate: none;
+  transition: opacity 0.5s 0.1s, translate 0.8s var(--glide);
+}
+.over .words {
+  left: 24%;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  @keyframes open-tall {
+    from {
+      clip-path: polygon(0 88%, 100% 74%, 100% 101%, 0 101%);
+      animation-timing-function: ease-in-out;
+    }
+    to {
+      clip-path: polygon(0 -1%, 100% -15%, 100% 101%, 0 101%);
+    }
+  }
+  .over {
+    animation-name: open-tall;
+  }
+  .over .words {
+    left: 0;
+  }
+  .panIn > * {
+    object-position: 74%;
+  }
+}

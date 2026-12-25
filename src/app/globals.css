@@ -7,27 +7,46 @@
 }
 
 :root {
-  --sis: #dde3e3;
-  --petrol: #0f2a33;
-  --murdum: #7d2c4a;
+  --petrol: #0a262c;
+  --sis: #e2ebe6;
+  --erik: #4a1840;
+  --pirinc: #e8bd62;
 
-  --ground: var(--sis);
-  --ink: var(--petrol);
-  --accent: var(--murdum);
-  /* Yazının zemine göre yumuşatılmış tonları */
-  --ink-2: color-mix(in oklab, var(--ink) 74%, var(--ground));
-  --line: color-mix(in oklab, var(--ink) 22%, var(--ground));
-
-  --gutter: clamp(1.25rem, 4.5vw, 5rem);
-  --room: clamp(5rem, 11vw, 10rem);
+  --screen: 100vh;
+  --gutter: clamp(1.25rem, 4vw, 4.5rem);
   --frame: clamp(0.75rem, 1.1vw, 1.125rem);
 
   --text-s: 0.9375rem;
   --text-m: clamp(1.0625rem, 1rem + 0.22vw, 1.1875rem);
-  --text-l: clamp(1.25rem, 1.08rem + 0.8vw, 1.75rem);
-  --text-xl: clamp(2.75rem, 1.5rem + 5vw, 6.25rem);
+  --text-l: clamp(1.1875rem, 1.05rem + 0.6vw, 1.5rem);
+  --title: clamp(2.75rem, min(8.2vw, 15vh), 9rem);
 
   --glide: cubic-bezier(0.2, 0.75, 0.15, 1);
+}
+@supports (height: 100lvh) {
+  :root {
+    --screen: 100lvh;
+  }
+}
+
+/* Varsayılan ton. :where, sahnelerin kendi rengini sonradan değiştirebilmesi için özgüllüğü sıfırlar. */
+:where(:root) {
+  --ground: var(--petrol);
+  --glow: #17545a;
+  --ink: var(--sis);
+  --accent: var(--pirinc);
+}
+
+@media (max-aspect-ratio: 1/1) {
+  :root {
+    --title: clamp(2rem, 11.4vw, 6rem);
+  }
+}
+
+@media (max-height: 30rem) and (min-aspect-ratio: 1/1) {
+  :root {
+    --title: 2.25rem;
+  }
 }
 
 html {
@@ -39,80 +58,72 @@ html {
 body {
   font-family: var(--font-site), system-ui, sans-serif;
   font-size: var(--text-m);
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--ink);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Renk veren her alan yazı tonlarını kendi zemininden yeniden hesaplar */
+/* Her sahnenin zemini, içinden vuran ışığı, yazısı ve vurgusu */
 [data-tone] {
-  --ink-2: color-mix(in oklab, var(--ink) 76%, var(--ground));
-  --line: color-mix(in oklab, var(--ink) 24%, var(--ground));
-  background: var(--ground);
+  background-color: var(--ground);
   color: var(--ink);
 }
-/* Proje sayfasında renk köke de yazılır: üst çubuk ve tarayıcının kenarları da aynı renge geçer */
-[data-tone="sis"] {
-  --ground: var(--sis);
-  --ink: var(--petrol);
-  --accent: var(--murdum);
-}
-[data-tone="petrol"] {
+:where(:root:has(main[data-tone="petrol"]), [data-tone="petrol"]) {
   --ground: var(--petrol);
-  --ink: #e6eceb;
-  --accent: #e2a9bd;
+  --glow: #17545a;
+  --ink: var(--sis);
+  --accent: var(--pirinc);
 }
-:root:has(main[data-tone="gece"]),
-[data-tone="gece"] {
-  --ground: #0d1118;
-  --ink: #eef0f0;
-  --accent: #d9b872;
+:where(:root:has(main[data-tone="gece"]), [data-tone="gece"]) {
+  --ground: #0c1118;
+  --glow: #27364a;
+  --ink: #f0f1ee;
+  --accent: var(--pirinc);
 }
-:root:has(main[data-tone="pirinc"]),
-[data-tone="pirinc"] {
-  --ground: #d5b168;
-  --ink: #161c1e;
-  --accent: #161c1e;
+:where(:root:has(main[data-tone="pirinc"]), [data-tone="pirinc"]) {
+  --ground: #c48a26;
+  --glow: #f6d27c;
+  --ink: #1b1406;
+  --accent: #0d4033;
 }
-:root:has(main[data-tone="nane"]),
-[data-tone="nane"] {
-  --ground: #e4f1e9;
-  --ink: #11291e;
-  --accent: #0b7a48;
+:where(:root:has(main[data-tone="nane"]), [data-tone="nane"]) {
+  --ground: #05281c;
+  --glow: #0d6240;
+  --ink: #e6f7ee;
+  --accent: #63e6aa;
 }
-:root:has(main[data-tone="lacivert"]),
-[data-tone="lacivert"] {
-  --ground: #18163a;
-  --ink: #f3f2fb;
+:where(:root:has(main[data-tone="kobalt"]), [data-tone="kobalt"]) {
+  --ground: #2039d6;
+  --glow: #5b78ff;
+  --ink: #ffffff;
   --accent: #ffd23f;
 }
-:root:has(main[data-tone="kagit"]),
-[data-tone="kagit"] {
-  --ground: #c9d0d8;
-  --ink: #141d3f;
-  --accent: #141d3f;
+:where(:root:has(main[data-tone="erik"]), [data-tone="erik"]) {
+  --ground: #43153a;
+  --glow: #a13672;
+  --ink: #fbeef4;
+  --accent: #ffa9c9;
+}
+:where([data-tone="sis"]) {
+  --ground: var(--sis);
+  --glow: #ffffff;
+  --ink: var(--petrol);
+  --accent: var(--erik);
 }
 
-/* Kesimli başlık yazısı: Commissioner'ın FLAR ve VOLM eksenleri uçları taş yazıt gibi genişletir */
+/* Başlıklar geniş kesimde: ekranı dolduran, sıkı ve ağır harfler */
 h1,
 h2,
 .display {
-  font-weight: 560;
-  font-variation-settings: "FLAR" 100, "VOLM" 100;
-  letter-spacing: -0.028em;
-  line-height: 0.98;
-  text-wrap: balance;
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  word-spacing: 0.06em;
+  line-height: 0.9;
 }
 h2 {
-  font-size: var(--text-xl);
-}
-h3 {
-  font-size: var(--text-l);
-  font-weight: 600;
-  letter-spacing: -0.012em;
-  line-height: 1.2;
-  text-wrap: balance;
+  font-size: var(--title);
 }
 
 p {
@@ -121,7 +132,7 @@ p {
 
 a {
   color: inherit;
-  text-underline-offset: 0.22em;
+  text-underline-offset: 0.25em;
   text-decoration-thickness: 1px;
 }
 
@@ -141,14 +152,15 @@ ol {
 
 img,
 video,
-canvas {
+canvas,
+svg {
   display: block;
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 3px;
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 ::selection {
@@ -165,14 +177,53 @@ canvas {
   white-space: nowrap;
 }
 
+/*
+ * Kaydırmayla oynayan hareket. Sahne sabit dururken geçen yolun --from ile --to arasındaki
+ * kısmında çalışır; hareketin kendisi (animation-name) sahnenin kendi stilinde yazılır.
+ * Desteklemeyen tarayıcıda aynı kareler src/lib/scene.js'in yazdığı --p ile ilerletilir.
+ */
+.scrub {
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+@supports (animation-timeline: view()) {
+  .scrub {
+    animation-timeline: --scene;
+    animation-range: contain calc(var(--from, 0) * (100% - var(--screen))) contain
+      calc(var(--to, 1) * (100% - var(--screen)));
+  }
+}
+@supports not (animation-timeline: view()) {
+  .scrub {
+    animation-duration: 1s;
+    animation-play-state: paused;
+    animation-delay: calc((var(--from, 0) - var(--p, 0)) / (var(--to, 1) - var(--from, 0)) * 1s);
+  }
+}
+
+/* Kaydırma durduğunda da nesneler havada hafifçe salınır */
+.sway {
+  animation: sway 6s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  from {
+    translate: 0 0.55rem;
+    rotate: 0.5deg;
+  }
+  to {
+    translate: 0 -0.55rem;
+    rotate: -0.9deg;
+  }
+}
+
 /* Sayfalar arasında proje başlığı yer değiştirir, geri kalanı sakince erir */
 ::view-transition-group(.title) {
-  animation-duration: 520ms;
+  animation-duration: 600ms;
   animation-timing-function: var(--glide);
 }
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 320ms;
+  animation-duration: 360ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -182,11 +233,8 @@ canvas {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0s !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
+    animation: none !important;
+    transition: none !important;
   }
   ::view-transition-group(*),
   ::view-transition-old(*),

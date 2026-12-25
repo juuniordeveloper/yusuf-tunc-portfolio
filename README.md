@@ -8,16 +8,16 @@ Kişisel portfolyo sitem. Next.js, düz JavaScript ve CSS Modules ile yazıldı.
 
 Site projeleri anlatmak yerine çalışırken gösterir. Her bölüm projenin kendi rengini taşır ve projenin yaptığı işi tek bir hareketle anlatır.
 
-- **Giriş:** Tek bir çerçeve, projelerin gerçek ekranları arasında biçim değiştirir: geniş film, telefon, A4 sayfa. Yandaki liste aynı zamanda içindekiler.
+- **Giriş:** Projeler, "Yusuf Tunç" yazısının harflerinin içinden görünür. Kaydırınca T harfinin içinden geçilir ve ilk projenin kapısına varılır.
 - **Halil İbrahim Demir:** Sitenin kendi filmi. Alttaki duraklara basınca film o ana gider.
-- **Ricam Var:** İstek telefondan otel paneline gider, onay geri döner.
-- **Döküm:** İki bin kare, sorulan soruya göre yeni bir grafiğe dökülür.
-- **Kahve Ortamı:** Siparişin dört aşaması bir desteden açılır.
-- **CV Oluşturucu:** Aynı CV'nin üstüne yeni şablon serilir.
-- **Karayel ve Kor Kalesi:** Bakılan oyunun penceresi genişler ve canlanır; oyunlar sayfanın içinde oynanır.
+- **Ricam Var:** Misafirin telefonu ile otelin paneli 3B bir sahnede karşı karşıya durur; konuşan taraf öne döner.
+- **Döküm:** Ekrana dağılmış iki bin kare, sorulan soruya göre yeni bir grafiğe dökülür.
+- **Kahve Ortamı:** Dört telefon sırayla öne döner, sipariş ilerledikçe bütün sahne renk değiştirir.
+- **CV Oluşturucu:** Beş şablon havada dönerek gelir, üst üste dizilir.
+- **Karayel ve Kor Kalesi:** İki oyun eğik bir kenarla yer değiştirir; oyunlar sayfanın içinde oynanır.
 - **Proje sayfaları:** Her projenin `/projeler/<ad>` adresinde ayrıntılı bir sayfası var.
 
-Animasyonlar kaydırmayı ele geçirmez, ekranda olmayan film oynamaz ve sistemde "hareketi azalt" açıksa hepsi durur.
+Sahneler ekrana sabitlenir ve kaydırmayla ilerler, ama kaydırmanın kendisi ele geçirilmez. Ekranda olmayan film oynamaz; sistemde "hareketi azalt" açıksa sahneler adım adım, hareketsiz değişir.
 
 ## SEO ve yapay zekâ görünürlüğü (GEO)
 
@@ -36,9 +36,9 @@ Görseller dışındakiler `src/data/` içindeki verilerden üretilir. Paylaşı
 ## Teknolojiler
 
 - [Next.js 16](https://nextjs.org) (App Router) ve React 19
-- CSS Modules, kaydırmaya bağlı CSS animasyonları, View Transitions
-- Canvas (Döküm'ün grafiği)
-- [Commissioner](https://fonts.google.com/specimen/Commissioner) değişken yazı tipi
+- CSS Modules, kaydırmaya bağlı CSS animasyonları, CSS 3B dönüşümleri, View Transitions
+- Canvas (girişteki harf penceresi ve Döküm'ün grafiği)
+- [Mona Sans](https://fonts.google.com/specimen/Mona+Sans) değişken yazı tipi
 
 ## Çalıştırma
 
@@ -67,12 +67,13 @@ src/
 │   ├── projeler/[slug]/       Proje sayfaları, tek şablon
 │   └── globals.css            Renkler, yazı ölçüleri, ortak kurallar
 ├── components/
-│   ├── Header, Hero, About, Contact
-│   ├── Room                   Proje bölümünün ortak iskeleti
+│   ├── Header, About, Contact
+│   ├── Opening                Giriş: isim penceresi ve ilk projenin filmi
+│   ├── Scene                  Ekrana sabitlenen sahnenin ortak iskeleti
 │   ├── Film, Picture          Film oynatıcı ve görsel
-│   └── rooms/                 Her projenin kendi bölümü
-├── data/                projects.js, profile.js, site.js, images.json
-└── lib/                 Hareket kancaları, Döküm animasyonu, yapılandırılmış veri
+│   └── scenes/                Her projenin kendi sahnesi
+├── data/                projects.js, profile.js, site.js, images.json, name.js (harf çizgileri)
+└── lib/                 Sahne ilerlemesi, harf penceresi, Döküm animasyonu, yapılandırılmış veri
 public/img/              Her görselin 400, 800 ve 1600 px sürümü
 public/film/             Geniş ve dar ekran için filmler (H.264)
 ```
@@ -80,9 +81,9 @@ public/film/             Geniş ve dar ekran için filmler (H.264)
 ### Proje eklemek
 
 1. Görselleri `public/img/<ad>-400.webp`, `-800.webp` ve `-1600.webp` olarak koy, boyutunu `src/data/images.json` dosyasına yaz.
-2. Projeyi `src/data/projects.js` listesine ekle. Girişteki liste, proje sayfası, site haritası ve yapılandırılmış veri buradan üretilir.
+2. Projeyi `src/data/projects.js` listesine ekle; `fill`, girişteki harflerin içinden görünen 16:9 görselin adıdır. Girişteki liste, proje sayfası, site haritası ve yapılandırılmış veri buradan üretilir.
 3. Yeni bir renk gerekiyorsa `src/app/globals.css` içine `[data-tone="..."]` olarak yaz.
-4. Ana sayfadaki bölümünü `src/components/rooms/` içinde kur ve `src/app/page.js` içindeki `ROOMS` listesine ekle.
+4. Ana sayfadaki sahnesini `src/components/scenes/` içinde kur ve `src/app/page.js` içine ekle.
 
 ## Yayınlama
 

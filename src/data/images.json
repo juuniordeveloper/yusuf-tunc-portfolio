@@ -39,5 +39,12 @@
   "rv-panel-yeni": [1600, 1164],
   "rv-tanitim": [1600, 1164],
   "rv-ulasti": [804, 1680],
-  "rv-zil": [804, 1680]
+  "rv-zil": [804, 1680],
+  "dolgu-ricam-var": [1600, 900],
+  "dolgu-dokum": [1600, 900],
+  "dolgu-kahve-ortami": [1600, 900],
+  "dolgu-cv-olusturucu": [1600, 900],
+  "dolgu-karayel": [1600, 900],
+  "dolgu-kor-kalesi": [1600, 900],
+  "dolgu-halil-ibrahim-demir": [1600, 900]
 }

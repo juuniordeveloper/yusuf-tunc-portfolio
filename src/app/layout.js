@@ -1,14 +1,14 @@
-import { Commissioner } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import Header from "@/components/Header";
 import { profile } from "@/data/profile";
 import { site } from "@/data/site";
 import "./globals.css";
 
-// Tek yazı tipi: metinde sade, başlıkta FLAR ve VOLM eksenleriyle kesimli.
-const siteFont = Commissioner({
+// Tek yazı tipi: metinde normal, başlıklarda genişlik ekseniyle geniş ve kalın.
+const siteFont = Mona_Sans({
   variable: "--font-site",
   subsets: ["latin", "latin-ext"],
-  axes: ["FLAR", "VOLM"],
+  axes: ["wdth"],
 });
 
 const { google, bing } = site.verification;
@@ -60,7 +60,7 @@ export const metadata = {
   },
 };
 
-export const viewport = { themeColor: "#dde3e3" };
+export const viewport = { themeColor: "#0a262c" };
 
 export default function RootLayout({ children }) {
   return (

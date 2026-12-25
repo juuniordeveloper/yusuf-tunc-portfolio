@@ -37,6 +37,7 @@ export default function Film({ wide, narrow, poster, onTime, video: outer, activ
       ([entry]) => {
         if (!entry.isIntersecting) return;
         near.disconnect();
+        node.preload = "auto";
         node.src = matchMedia(NARROW).matches ? narrow : wide;
       },
       { rootMargin: "80% 0px" },

@@ -36,22 +36,25 @@ export function makeOrders() {
     hour: pick(HOUR_WEIGHTS),
     width: random(),
     delay: random(),
+    spot: random(),
   }));
 }
 
-/** Başlangıç: uzaktan bakılan bir tablo çıktısının satırları. */
-export function printout(orders, { width, height }) {
-  const columns = Math.max(12, Math.round(width / 17));
-  const lines = Math.ceil(orders.length / columns);
-  const cw = width / columns;
-  const lh = height / lines;
-  return orders.map((order, index) => ({
-    x: (index % columns) * cw,
-    y: Math.floor(index / columns) * lh + lh * 0.25,
-    w: cw * (0.3 + 0.5 * order.width),
-    h: Math.max(2, lh * 0.42),
-    alpha: 0.55,
-  }));
+/** Başlangıç: henüz sorulmamış siparişler sahnenin her yerinde, yavaşça aşağı süzülür. */
+export function scatter(orders, { width, height }, elapsed) {
+  const tall = height * 1.1;
+  return orders.map((order) => {
+    const size = 3 + order.width * 7;
+    const y = ((order.delay * tall + elapsed * (0.012 + order.width * 0.03)) % tall) - size;
+    return {
+      x: order.spot * width,
+      y,
+      w: size,
+      h: size,
+      // Aşağı indikçe sönerler: yazılar orada duruyor
+      alpha: (0.25 + order.width * 0.6) * Math.max(0.12, 1 - (y / height) * 1.1),
+    };
+  });
 }
 
 const largest = (counts) => counts.indexOf(Math.max(...counts));
@@ -65,7 +68,7 @@ function countBy(orders, groupOf, groups) {
 
 /** En kalabalık grubun sığdığı en büyük kare. */
 function pitchFor(most, width, height) {
-  for (let pitch = 12; pitch > 2; pitch -= 0.5) {
+  for (let pitch = 18; pitch > 2; pitch -= 0.5) {
     if (Math.floor(width / pitch) * Math.floor(height / pitch) >= most) return pitch;
   }
   return 2;
@@ -89,6 +92,7 @@ function columnsOf(orders, key, { width, height }) {
       w: pitch - 1,
       h: pitch - 1,
       alpha: group === winner ? 1 : FAINT,
+      winner: group === winner,
     };
   });
   const labels = counts.map((_, index) => ({ index, axis: "bottom", x: band * (index + 0.5), y: height, winner: index === winner }));
@@ -120,6 +124,7 @@ function rhythmOf(orders, { width, height }) {
       w: pitch - 0.75,
       h: pitch - 0.75,
       alpha: group === winner ? 1 : FAINT + 0.4 * (counts[group] / most),
+      winner: group === winner,
     };
   });
   const peakHour = winner % 24;
@@ -133,9 +138,10 @@ function rhythmOf(orders, { width, height }) {
   };
 }
 
-/** Soruya göre her siparişin yeri, eksen yazıları ve cevap. */
-export function arrange(orders, question, size) {
-  return question === "rhythm" ? rhythmOf(orders, size) : columnsOf(orders, question, size);
+/** Soruya göre her siparişin yeri, eksen yazıları ve cevap. area: grafiğin sahnedeki yeri. */
+export function arrange(orders, question, area) {
+  const plan = question === "rhythm" ? rhythmOf(orders, area) : columnsOf(orders, question, area);
+  return { ...plan, cells: plan.cells.map((cell) => ({ ...cell, x: cell.x + area.x, y: cell.y + area.y })) };
 }
 
 /** Bir karenin yoldaki yeri: yana süzülür, aşağı düşer ve hafifçe oturur. */
@@ -154,5 +160,6 @@ export function between(from, to, order, height, elapsed) {
     w: mix(from.w, to.w, glide),
     h: mix(from.h, to.h, glide),
     alpha: mix(from.alpha, to.alpha, glide),
+    winner: to.winner,
   };
 }

@@ -1,62 +1,109 @@
 .about {
-  padding: calc(var(--room) * 1.2) var(--gutter) var(--room);
+  position: relative;
+  padding: clamp(7rem, 20vh, 13rem) 0 clamp(6rem, 14vh, 10rem);
+  overflow: clip;
+  background: radial-gradient(60rem 50rem at 88% 22%, var(--glow), transparent 70%), var(--ground);
 }
 .statement {
   view-timeline: --statement block;
-  max-width: 21em;
-  font-size: clamp(1.9rem, 1.1rem + 3.1vw, 4.1rem);
-  line-height: 1.1;
-  text-wrap: pretty;
+  padding: 0 var(--gutter);
+  max-width: 24em;
+  font-size: clamp(2rem, 0.9rem + 4vw, 5rem);
+  line-height: 1.02;
 }
-/* Cümle, okunduğu hızda mürekkeplenir */
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  max-width: 70rem;
+  margin: clamp(3rem, 9vh, 6rem) 0 clamp(4rem, 12vh, 8rem) auto;
+  padding: 0 var(--gutter);
+  font-size: var(--text-l);
+  line-height: 1.5;
+}
+
+/* Yetenekler: her satır kaydırmayla kendi yönüne akar */
+.skills > div {
+  view-timeline: --row block;
+  padding: 1.1rem 0 1.5rem;
+  border-top: 1px solid color-mix(in oklab, var(--ink) 22%, transparent);
+}
+.skills dt {
+  padding: 0 var(--gutter);
+  font-size: var(--text-s);
+  opacity: 0.75;
+}
+.skills dd {
+  display: flex;
+  gap: 0.55em;
+  width: max-content;
+  padding: 0.12em var(--gutter) 0.1em;
+  font-size: clamp(2.5rem, 7.2vw, 7rem);
+  white-space: nowrap;
+}
+.skills > div:nth-child(2) {
+  color: var(--accent);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
+    /* Cümle, okunduğu hızda aydınlanır */
     .statement span {
       animation: read linear both;
       animation-timeline: --statement;
-      animation-range: cover calc(18% + 34% * var(--i) / var(--n)) cover calc(26% + 34% * var(--i) / var(--n));
+      animation-range: cover calc(14% + 34% * var(--i) / var(--n)) cover calc(22% + 34% * var(--i) / var(--n));
     }
+    .skills dd {
+      animation: slide linear both;
+      animation-timeline: --row;
+      animation-range: cover;
+    }
+    .skills > div:nth-child(2) dd {
+      animation-name: slide-back;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skills dd {
+    flex-wrap: wrap;
+    width: auto;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
   }
 }
 @keyframes read {
   from {
-    opacity: 0.2;
+    opacity: 0.16;
+  }
+}
+@keyframes slide {
+  from {
+    transform: translateX(12vw);
+  }
+  to {
+    transform: translateX(calc(-100% + 92vw));
+  }
+}
+@keyframes slide-back {
+  from {
+    transform: translateX(calc(-100% + 88vw));
+  }
+  to {
+    transform: translateX(8vw);
+  }
+}
+@supports not (animation-timeline: view()) {
+  .skills dd {
+    flex-wrap: wrap;
+    width: auto;
   }
 }
 
-.rest {
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-  gap: 3rem clamp(2rem, 7vw, 8rem);
-  margin-top: clamp(3rem, 7vw, 6rem);
-}
-.story {
-  display: grid;
-  gap: 1.25rem;
-  align-content: start;
-  max-width: 56ch;
-}
-.skills > div {
-  display: grid;
-  grid-template-columns: 11rem 1fr;
-  gap: 0.25rem 1.5rem;
-  padding: 0.95rem 0;
-  border-top: 1px solid var(--line);
-}
-.skills dt {
-  font-weight: 600;
-}
-.skills dd {
-  color: var(--ink-2);
-}
-
-@media (max-width: 60rem) {
-  .rest {
+@media (max-aspect-ratio: 1/1) {
+  .story {
     grid-template-columns: 1fr;
+    font-size: var(--text-m);
   }
-}
-@media (max-width: 30rem) {
-  .skills > div {
-    grid-template-columns: 1fr;
+  .skills dd {
+    font-size: 13vw;
   }
 }

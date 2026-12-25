@@ -1,0 +1,238 @@
+.scene {
+  position: relative;
+  height: calc((var(--run) + 2) * var(--screen));
+  view-timeline: --scene block;
+}
+/* Bir ekran boyu üst üste: sıradaki sahne, sabit duran öncekinin üstüne çıkar */
+.scene + .scene,
+.scene + :global(.covers) {
+  margin-top: calc(var(--screen) * -1);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: var(--screen);
+  overflow: clip;
+}
+.inner {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 75% at 68% 46%, var(--glow), transparent 72%), var(--ground);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .scene:not(:first-of-type) .stage {
+      animation: enter linear both;
+      animation-timeline: --scene;
+      animation-range: entry 0% entry 100%;
+    }
+    /* Yazılar sahneyle birlikte aşağıdan toplanır */
+    .title,
+    .text {
+      animation: gather linear both;
+      animation-timeline: --scene;
+      animation-range: entry 20% entry 100%;
+    }
+    .inner {
+      animation: leave linear both;
+      animation-timeline: --scene;
+      animation-range: contain calc(100% - var(--screen)) contain 100%;
+    }
+  }
+  @supports not (animation-timeline: view()) {
+    .inner {
+      transform: scale(calc(1 - 0.09 * var(--q, 0)));
+      opacity: calc(1 - 0.65 * var(--q, 0));
+    }
+  }
+}
+@keyframes enter {
+  from {
+    clip-path: inset(0 calc(var(--gutter) * 1.4) 0 round 3.5rem 3.5rem 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 round 0rem);
+  }
+}
+@keyframes gather {
+  from {
+    transform: translateY(9rem);
+  }
+}
+@keyframes leave {
+  to {
+    transform: scale(0.91);
+    opacity: 0.35;
+  }
+}
+
+.anchor {
+  position: absolute;
+  top: calc(var(--at) * var(--run) * var(--screen));
+}
+
+/* ——— Sahne yazıları: ad solda üstte, anlatım solda altta, adımlar en altta ——— */
+.title,
+.text,
+.rail {
+  position: absolute;
+  z-index: 3;
+  left: var(--gutter);
+}
+/* Ad, nesnelerin arkasında durur: öne gelen cihaz ve kâğıtlar üstünden geçer */
+.title {
+  z-index: 0;
+  width: min-content;
+  top: clamp(4.5rem, 11vh, 7.5rem);
+  margin-left: -0.05em;
+}
+.text {
+  bottom: calc(6.75rem + var(--screen) - 100svh);
+  width: min(23rem, 100vw - 2 * var(--gutter));
+  font-size: var(--text-l);
+  line-height: 1.4;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.5rem;
+  font-size: var(--text-m);
+}
+.main {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.1rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 0 no-repeat var(--ink);
+  color: var(--on-ink, var(--ground));
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-size 0.45s var(--glide);
+}
+.main:hover {
+  background-size: 100% 100%;
+}
+.side {
+  padding: 0.75rem 0;
+  font-weight: 600;
+}
+.side:hover {
+  text-decoration-thickness: 2px;
+}
+
+.rail {
+  right: var(--gutter);
+  bottom: calc(1.25rem + var(--screen) - 100svh);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: clamp(0.4rem, 1vw, 1rem);
+}
+.rail li {
+  position: relative;
+}
+.rail li::before,
+.fill {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  border-radius: 3px;
+  background: currentColor;
+  opacity: 0.28;
+}
+.fill {
+  opacity: 1;
+  transform-origin: left;
+  animation-name: fill;
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+.rail button {
+  width: 100%;
+  padding: 1rem 0 0.75rem;
+  font-size: var(--text-s);
+  line-height: 1.25;
+  text-align: left;
+  opacity: 0.72;
+  transition: opacity 0.3s;
+}
+.rail li[data-now="true"] button,
+.rail button:hover {
+  opacity: 1;
+}
+.rail li[data-now="true"] button {
+  font-weight: 650;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail li:not([data-now="true"]) .fill {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .title {
+    width: auto;
+    top: 4.75rem;
+  }
+  .text {
+    font-size: var(--text-m);
+    width: calc(100vw - 2 * var(--gutter));
+    bottom: calc(5.75rem + var(--screen) - 100svh);
+  }
+  .links {
+    margin-top: 0.9rem;
+  }
+  .rail button {
+    font-size: 0.8125rem;
+    min-height: 3.6rem;
+    display: block;
+    padding: 0.7rem 0 0;
+  }
+}
+
+/* Yan tutulan telefon: ad tek satır, anlatım küçük */
+@media (max-height: 30rem) and (min-aspect-ratio: 1/1) {
+  .title {
+    top: 1.25rem;
+    width: max-content;
+  }
+  .text {
+    bottom: calc(4rem + var(--screen) - 100svh);
+    width: min(17rem, 38vw);
+    font-size: 0.875rem;
+  }
+  .links {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+  }
+  .rail {
+    bottom: calc(0.25rem + var(--screen) - 100svh);
+  }
+  .rail button {
+    padding: 0.6rem 0;
+    font-size: 0.8125rem;
+  }
+}
+/* Kısa telefon: anlatım proje sayfasında kalır, sahneye yer açılır */
+@media (max-height: 40rem) and (max-aspect-ratio: 1/1) {
+  .stage {
+    --nudge: 2.75rem;
+  }
+  .text > p {
+    display: none;
+  }
+}

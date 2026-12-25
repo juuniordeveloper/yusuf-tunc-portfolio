@@ -1,37 +1,27 @@
 import About from "@/components/About";
 import Contact from "@/components/Contact";
-import Hero from "@/components/Hero";
 import JsonLd from "@/components/JsonLd";
-import CoffeeRoom from "@/components/rooms/CoffeeRoom";
-import DataRoom from "@/components/rooms/DataRoom";
-import GalleryRoom from "@/components/rooms/GalleryRoom";
-import GamesRoom from "@/components/rooms/GamesRoom";
-import HotelRoom from "@/components/rooms/HotelRoom";
-import PaperRoom from "@/components/rooms/PaperRoom";
+import Opening from "@/components/Opening";
+import CoffeeScene from "@/components/scenes/CoffeeScene";
+import DataScene from "@/components/scenes/DataScene";
+import GamesScene from "@/components/scenes/GamesScene";
+import HotelScene from "@/components/scenes/HotelScene";
+import PaperScene from "@/components/scenes/PaperScene";
 import { profile } from "@/data/profile";
 import { findProject, projects } from "@/data/projects";
 
-// Her projenin bölümü, projenin yaptığı işi gösteren kendi hareketini taşır.
-const ROOMS = [
-  [GalleryRoom, "halil-ibrahim-demir"],
-  [HotelRoom, "ricam-var"],
-  [DataRoom, "dokum"],
-  [CoffeeRoom, "kahve-ortami"],
-  [PaperRoom, "cv-olusturucu"],
-];
-const toneBefore = (index) => (index === 0 ? "sis" : findProject(ROOMS[index - 1][1]).tone);
-const GAMES = ["karayel", "kor-kalesi"].map(findProject);
-
+// İlk proje girişin devamında; diğerleri, yaptıkları işi gösteren kendi sahnelerinde.
 export default function Home() {
   return (
     <>
       <JsonLd />
       <main>
-        <Hero lead={profile.lead} projects={projects} />
-        {ROOMS.map(([RoomOf, slug], index) => (
-          <RoomOf key={slug} project={findProject(slug)} under={toneBefore(index)} />
-        ))}
-        <GamesRoom projects={GAMES} under={toneBefore(ROOMS.length)} />
+        <Opening lead={profile.lead} projects={projects} />
+        <HotelScene project={findProject("ricam-var")} />
+        <DataScene project={findProject("dokum")} />
+        <CoffeeScene project={findProject("kahve-ortami")} />
+        <PaperScene project={findProject("cv-olusturucu")} />
+        <GamesScene projects={["karayel", "kor-kalesi"].map(findProject)} />
         <About />
       </main>
       <Contact />

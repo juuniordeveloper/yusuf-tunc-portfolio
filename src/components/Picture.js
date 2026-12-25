@@ -7,7 +7,7 @@ export default function Picture({ name, alt = "", sizes = "100vw", ...rest }) {
   return <Image src={`/img/${name}`} width={width} height={height} alt={alt} sizes={sizes} {...rest} />;
 }
 
-/** Görselin en-boy oranı (CSS'te --ratio olarak kullanılır). */
+/** Görselin en-boy oranı. */
 export function ratioOf(name) {
   const [width, height] = images[name];
   return width / height;
