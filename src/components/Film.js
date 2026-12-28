@@ -20,11 +20,10 @@ function freeze(video, canvas) {
  * "Hareketi azalt" açıksa ilk karesinde bekler, düğmeyle oynatılabilir.
  * active: yan yana filmlerden yalnızca biri etkindir; diğeri son karesinde bekler ve gizlenir,
  * çünkü ekranda iki video varken Chrome bütün sayfayı 30 kareye düşürüyor.
- * @param {{ wide: string, narrow: string, poster: string, onTime?: (time: number) => void, active?: boolean }} props
+ * @param {{ wide: string, narrow: string, poster: string, active?: boolean }} props
  */
-export default function Film({ wide, narrow, poster, onTime, video: outer, active = true, buttonClass = "" }) {
-  const own = useRef(null);
-  const video = outer ?? own;
+export default function Film({ wide, narrow, poster, active = true }) {
+  const video = useRef(null);
   const still = useRef(null);
   const calm = useCalm();
   const [choice, setChoice] = useState(null);
@@ -49,30 +48,24 @@ export default function Film({ wide, narrow, poster, onTime, video: outer, activ
       near.disconnect();
       shown.disconnect();
     };
-  }, [video, wide, narrow]);
+  }, [wide, narrow]);
 
   useEffect(() => {
     const node = video.current;
     if (!visible || !wanted || !active) {
       node.pause();
-      return undefined;
+      return;
     }
     // Pil tasarrufunda tarayıcı oynatmaya izin vermeyebilir: ilk kare kalır, düğme "oynat"a döner.
     // Hızlı kaydırmada yarıda kesilen oynatma (AbortError) ise bir sonraki görünüşte yeniden başlar.
     node.play().catch((error) => {
       if (error.name === "NotAllowedError") setChoice(false);
     });
-    if (!onTime) return undefined;
-    let frame = requestAnimationFrame(function tick() {
-      onTime(node.currentTime);
-      frame = requestAnimationFrame(tick);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [video, visible, wanted, active, onTime]);
+  }, [visible, wanted, active]);
 
   useLayoutEffect(() => {
     if (!active) freeze(video.current, still.current);
-  }, [video, active]);
+  }, [active]);
 
   return (
     <>
@@ -80,7 +73,7 @@ export default function Film({ wide, narrow, poster, onTime, video: outer, activ
       <canvas ref={still} className={styles.film} aria-hidden="true" />
       <video ref={video} className={styles.film} data-active={active} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />
       {active && (
-        <button type="button" className={`${styles.toggle} ${buttonClass}`} onClick={() => setChoice(!wanted)}>
+        <button type="button" className={styles.toggle} onClick={() => setChoice(!wanted)}>
           {wanted ? "Filmi durdur" : "Filmi oynat"}
         </button>
       )}

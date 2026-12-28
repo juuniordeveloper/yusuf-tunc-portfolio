@@ -21,10 +21,10 @@ function Screens({ kind, step }) {
 }
 
 /** Misafirin telefonu ile otelin paneli aynı sahnede: konuşan taraf öne döner. */
-export default function HotelScene({ project }) {
-  const { ref, step, goTo } = useScene(STEPS.length);
+export default function HotelScene({ project, lead }) {
+  const { ref, step, goTo } = useScene(STEPS.length, { lead });
   return (
-    <Scene id={project.slug} tone={project.tone} run={2.4} sceneRef={ref} step={step} className={styles.stage}>
+    <Scene id={project.slug} tone={project.tone} run={2.4} lead={lead} sceneRef={ref} step={step} className={styles.stage}>
       <div className={styles.view} role="img" aria-label="Misafirin telefonu ve otelin paneli: istek gönderiliyor, panelde görünüyor, onaylanıyor.">
         <div className={`sway ${styles.world}`}>
           <div className={`scrub ${styles.panel}`}>

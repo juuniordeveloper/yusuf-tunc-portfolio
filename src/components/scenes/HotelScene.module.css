@@ -10,6 +10,21 @@
   perspective: calc(var(--u) * 120);
   perspective-origin: 60% 45%;
 }
+/* İsmin içinden yaklaşırken sahne de uzaktan öne gelir */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .view {
+      animation: approach linear both;
+      animation-timeline: --scene;
+      animation-range: entry 40% entry 100%;
+    }
+  }
+}
+@keyframes approach {
+  from {
+    transform: scale(0.45);
+  }
+}
 .world {
   position: absolute;
   margin-top: var(--nudge, 0px);

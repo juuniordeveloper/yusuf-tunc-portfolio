@@ -8,35 +8,6 @@
 // story    proje sayfasındaki anlatım: başlık, metin ve ekranlar
 export const projects = [
   {
-    slug: "halil-ibrahim-demir",
-    title: "Halil İbrahim Demir",
-    kind: "Kişisel site",
-    tone: "gece",
-    cover: "hid-koridor",
-    fill: "dolgu-halil-ibrahim-demir",
-    line: "Kapısından girilen bir site",
-    lead: "Kapı açılıyor, 3B bir galeri koridorunda yürüyorsun. Koridorun sonunda dünya küresi, Türkiye'nin seçim haritası ve gün batımında Diyarbakır var.",
-    tech: ["Next.js", "React", "Three.js"],
-    live: "https://hidhalilibrahimdemir.com",
-    story: [
-      {
-        title: "Menü yerine koridor",
-        text: "Biyografi, ziyaretler ve gündem aynı binanın duvarlarında asılı. Kaydırdıkça ilerliyorsun, yaklaştığın çerçevenin yazısı yanında beliriyor. Acelesi olan üstteki menüden istediği bölüme atlıyor.",
-        shots: ["hid-koridor", "hid-isik"],
-      },
-      {
-        title: "Küreden şehre tek hareket",
-        text: "Dünya dönerek yaklaşıyor, Türkiye haritaya dönüşüyor. Harita milletvekili dağılımını yıllara göre gösteriyor ve iki seçimi karşılaştırabiliyor.",
-        shots: ["hid-dunya", "hid-harita"],
-      },
-      {
-        title: "Son durak: Dicle",
-        text: "İletişim formu, Dicle kıyısında gün batımının üstünde açılıyor. Surlar, köprü ve su da üç boyutlu bir sahne; ışıklar suda titreşiyor.",
-        shots: ["hid-sehir"],
-      },
-    ],
-  },
-  {
     slug: "ricam-var",
     title: "Ricam Var",
     kind: "Otel istek sistemi",

@@ -8,15 +8,17 @@ import styles from "./Scene.module.css";
 /**
  * Ekrana sabitlenen sahne. Kaydırdıkça içindeki hareket ilerler, sonunda sıradaki sahne üstünü örter.
  * run: hareketin kaç ekran boyu kaydırmada tamamlanacağı.
+ * lead: sahne, girişin arkasında kaç ekran boyu bekleyip sonra başlıyor (yalnızca ilk sahne).
  * anchor: sahnenin ortasındaki bir ana bağlantı verilecekse kimliği ve yeri ({ id, at: 0–1 }).
  */
-export default function Scene({ id, tone, run, sceneRef, step, anchor, className = "", children }) {
+export default function Scene({ id, tone, run, lead = 0, sceneRef, step, anchor, className = "", children }) {
   const tilt = useTilt();
   return (
-    <section id={id} ref={sceneRef} className={styles.scene} style={{ "--run": run }}>
+    <section id={lead ? undefined : id} ref={sceneRef} className={`${styles.scene} ${lead ? styles.waiting : ""}`} style={{ "--run": run, "--lead": lead }}>
       <div className={`${styles.stage} ${className}`} data-tone={tone} data-step={step} onPointerMove={tilt}>
         <div className={styles.inner}>{children}</div>
       </div>
+      {lead > 0 && <span id={id} className={styles.anchor} style={{ "--at": 0 }} />}
       {anchor && <span id={anchor.id} className={styles.anchor} style={{ "--at": anchor.at }} />}
     </section>
   );

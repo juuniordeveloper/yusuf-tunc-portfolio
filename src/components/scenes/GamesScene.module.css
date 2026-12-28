@@ -28,6 +28,13 @@
   pointer-events: none;
 }
 
+/* Karayel'in film düğmesi, sağdan giren eğik kenarın dışında kalır */
+@media (min-aspect-ratio: 1/1) {
+  .panOut > button {
+    right: 34%;
+  }
+}
+
 /* Kor Kalesi, Karayel'in üstüne eğik bir kenarla girer */
 .over {
   --from: 0.1;
@@ -53,10 +60,14 @@
   position: absolute;
   inset: 0;
   z-index: 2;
+  pointer-events: none;
   opacity: 0;
   visibility: hidden;
   translate: 2.5rem 0;
   transition: opacity 0.35s, translate 0.8s var(--glide), visibility 0s 0.35s;
+}
+.words > * {
+  pointer-events: auto;
 }
 .words[data-now="true"] {
   opacity: 1;

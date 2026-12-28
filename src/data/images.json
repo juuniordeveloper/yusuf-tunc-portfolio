@@ -10,12 +10,6 @@
   "dk-sql": [1600, 1075],
   "dk-tanitim": [1600, 1000],
   "dk-telefon": [804, 1680],
-  "hid-dunya": [1600, 900],
-  "hid-harita": [1600, 900],
-  "hid-isik": [1600, 900],
-  "hid-kapi": [1600, 900],
-  "hid-koridor": [1600, 900],
-  "hid-sehir": [1600, 900],
   "kahve-hazir": [860, 1760],
   "kahve-hazirlaniyor": [860, 1760],
   "kahve-menu": [860, 1760],
@@ -45,6 +39,5 @@
   "dolgu-kahve-ortami": [1600, 900],
   "dolgu-cv-olusturucu": [1600, 900],
   "dolgu-karayel": [1600, 900],
-  "dolgu-kor-kalesi": [1600, 900],
-  "dolgu-halil-ibrahim-demir": [1600, 900]
+  "dolgu-kor-kalesi": [1600, 900]
 }

@@ -8,8 +8,7 @@ Kişisel portfolyo sitem. Next.js, düz JavaScript ve CSS Modules ile yazıldı.
 
 Site projeleri anlatmak yerine çalışırken gösterir. Her bölüm projenin kendi rengini taşır ve projenin yaptığı işi tek bir hareketle anlatır.
 
-- **Giriş:** Projeler, "Yusuf Tunç" yazısının harflerinin içinden görünür. Kaydırınca T harfinin içinden geçilir ve ilk projenin kapısına varılır.
-- **Halil İbrahim Demir:** Sitenin kendi filmi. Alttaki duraklara basınca film o ana gider.
+- **Giriş:** Projeler, "Yusuf Tunç" yazısının harflerinin içinden görünür. Kaydırınca T harfinin içinden geçilir ve arkada bekleyen ilk sahneye varılır.
 - **Ricam Var:** Misafirin telefonu ile otelin paneli 3B bir sahnede karşı karşıya durur; konuşan taraf öne döner.
 - **Döküm:** Ekrana dağılmış iki bin kare, sorulan soruya göre yeni bir grafiğe dökülür.
 - **Kahve Ortamı:** Dört telefon sırayla öne döner, sipariş ilerledikçe bütün sahne renk değiştirir.
@@ -68,7 +67,7 @@ src/
 │   └── globals.css            Renkler, yazı ölçüleri, ortak kurallar
 ├── components/
 │   ├── Header, About, Contact
-│   ├── Opening                Giriş: isim penceresi ve ilk projenin filmi
+│   ├── Opening                Giriş: isim penceresi ve içinden geçiş
 │   ├── Scene                  Ekrana sabitlenen sahnenin ortak iskeleti
 │   ├── Film, Picture          Film oynatıcı ve görsel
 │   └── scenes/                Her projenin kendi sahnesi

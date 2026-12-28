@@ -1,9 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Film from "@/components/Film";
 import Picture from "@/components/Picture";
-import { SceneText } from "@/components/Scene";
 import { NAME } from "@/data/name";
 import { INTRO_MS, paintName } from "@/lib/nameMask";
 import { useCalm } from "@/lib/motion";
@@ -13,27 +11,7 @@ import styles from "./Opening.module.css";
 
 const HOLD_MS = 3200;
 const LEFT_START = 0.02;
-const ARRIVING = 0.92;
 const MAX_DENSITY = 2;
-// İsmin içinden geçiş yolun ilk kısmında biter, kalanında film izlenir
-const ZOOM_SHARE = 0.72;
-const RUN = 1.8;
-const ARRIVED = 0.85;
-
-// Filmdeki durakların saniyesi (film 11 saniye)
-const STOPS = [
-  { at: 0, label: "Kapı" },
-  { at: 2.1, label: "Koridor" },
-  { at: 4.5, label: "Dünya" },
-  { at: 6.2, label: "Türkiye" },
-  { at: 7.7, label: "Diyarbakır" },
-];
-const FILM_END = 11;
-
-const shareOf = (index, time) => {
-  const end = STOPS[index + 1]?.at ?? FILM_END;
-  return Math.min(1, Math.max(0, (time - STOPS[index].at) / (end - STOPS[index].at)));
-};
 
 function NameShape({ cut, className }) {
   const { width, full, glyphs } = NAME[cut];
@@ -103,14 +81,12 @@ function useNameMask(stage, canvas, calm) {
 
 /**
  * Giriş: projeler ismin harflerinin içinden görünür. Kaydırınca T harfinin içinden geçilir
- * ve ilk projenin kapısına varılır.
+ * ve arkada bekleyen ilk sahneye varılır.
+ * run: geçişin kaç ekran boyu kaydırma sürdüğü.
  */
-export default function Opening({ lead, projects }) {
-  const [first] = projects;
+export default function Opening({ lead, projects, run }) {
   const stage = useRef(null);
   const canvas = useRef(null);
-  const video = useRef(null);
-  const stops = useRef(null);
   const calm = useCalm();
   const tilt = useTilt();
   const [phase, setPhase] = useState("name");
@@ -119,14 +95,13 @@ export default function Opening({ lead, projects }) {
 
   const onProgress = useCallback(
     (progress) => {
-      const zoom = Math.min(1, progress / ZOOM_SHARE);
-      // "Hareketi azalt" açıkken yakınlaşma yok: isim durur, film tek adımda gelir
-      zoomTo(calm ? Math.round(zoom) : zoom);
-      setPhase(zoom < LEFT_START ? "name" : zoom < ARRIVING ? "through" : "film");
+      // "Hareketi azalt" açıkken yakınlaşma yok: isim durur, sahne tek adımda gelir
+      zoomTo(calm ? Math.round(progress) : progress);
+      setPhase(progress < LEFT_START ? "name" : "through");
     },
     [calm, zoomTo],
   );
-  const { ref } = useScene(1, onProgress);
+  const { ref } = useScene(1, { onProgress });
 
   const show = (now, auto = false) => setShown((old) => ({ now, before: old.now === now ? old.before : old.now, auto }));
 
@@ -138,32 +113,15 @@ export default function Opening({ lead, projects }) {
     return () => clearTimeout(timer);
   }, [running, shown.now, projects.length]);
 
-  // İçeri girmeye başlayınca harflerin arkasına kapı gelir ve film baştan başlar
-  useEffect(() => {
-    if (phase === "through") video.current.currentTime = 0;
-  }, [phase]);
-
-  // Saniyede 60 kez değişen ilerleme React'e uğramadan doğrudan çizgilere yazılır
-  const follow = useCallback((time) => {
-    [...stops.current.children].forEach((stop, index) => stop.firstElementChild.style.setProperty("--share", shareOf(index, time)));
-  }, []);
-  const jump = (at) => {
-    video.current.currentTime = at;
-    follow(at);
-  };
-
   const stateOf = (index) => {
     if (index === shown.now) return "now";
     return index === shown.before ? "before" : "away";
   };
 
   return (
-    <section ref={ref} className={scene.scene} style={{ "--run": RUN }}>
+    <section ref={ref} className={`${scene.scene} ${styles.opening}`} style={{ "--run": run }}>
       <div ref={stage} className={`${scene.stage} ${styles.stage}`} data-tone="petrol" data-phase={phase} onPointerMove={tilt}>
         <div className={`${scene.inner} ${styles.inner}`}>
-          <div className={styles.film}>
-            <Film video={video} wide="/film/hid-1600.mp4" narrow="/film/hid-960.mp4" poster="hid-kapi" onTime={follow} active={phase !== "name"} buttonClass={styles.toggle} />
-          </div>
           <div className={styles.fills} aria-hidden="true">
             {projects.map((project, index) => (
               <div key={project.slug} data-state={stateOf(index)}>
@@ -189,23 +147,8 @@ export default function Opening({ lead, projects }) {
               ))}
             </ol>
           </div>
-
-          <div className={styles.first} inert={phase !== "film"}>
-            <SceneText project={first} />
-            <ol className={`${scene.rail} ${styles.stops}`} ref={stops} aria-label="Filmdeki duraklar">
-              {STOPS.map((stop) => (
-                <li key={stop.label}>
-                  <span className={styles.share} />
-                  <button type="button" onClick={() => jump(stop.at)}>
-                    {stop.label}
-                  </button>
-                </li>
-              ))}
-            </ol>
-          </div>
         </div>
       </div>
-      <span id={first.slug} className={scene.anchor} style={{ "--at": ARRIVED }} />
     </section>
   );
 }

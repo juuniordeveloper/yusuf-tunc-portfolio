@@ -8,6 +8,12 @@
 .scene + :global(.covers) {
   margin-top: calc(var(--screen) * -1);
 }
+/* İlk sahne girişle aynı yerden başlar, ismin arkasında bekler. Kendi hareketi --lead ekran sonra işler. */
+.scene.waiting {
+  height: calc((var(--lead) + var(--run) + 2) * var(--screen));
+  margin-top: calc(-1 * (var(--lead) + 2) * var(--screen));
+  view-timeline-inset: calc(-1 * var(--lead) * var(--screen)) 0px;
+}
 
 .stage {
   position: sticky;
@@ -23,7 +29,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .scene:not(:first-of-type) .stage {
+    .scene:not(:first-of-type, .waiting) .stage {
       animation: enter linear both;
       animation-timeline: --scene;
       animation-range: entry 0% entry 100%;
@@ -34,6 +40,17 @@
       animation: gather linear both;
       animation-timeline: --scene;
       animation-range: entry 20% entry 100%;
+    }
+    /* Bekleyen sahnede yazılar, harfler büyüyüp okunacak yer açılınca gelir */
+    .waiting .title,
+    .waiting .text {
+      animation-name: gather, appear;
+      animation-range: entry 20% entry 100%, entry 76% entry 97%;
+    }
+    .waiting .rail {
+      animation: appear linear both;
+      animation-timeline: --scene;
+      animation-range: entry 76% entry 97%;
     }
     .inner {
       animation: leave linear both;
@@ -61,6 +78,11 @@
     transform: translateY(9rem);
   }
 }
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
 @keyframes leave {
   to {
     transform: scale(0.91);
@@ -70,7 +92,7 @@
 
 .anchor {
   position: absolute;
-  top: calc(var(--at) * var(--run) * var(--screen));
+  top: calc((var(--lead, 0) + var(--at) * var(--run)) * var(--screen));
 }
 
 /* ——— Sahne yazıları: ad solda üstte, anlatım solda altta, adımlar en altta ——— */

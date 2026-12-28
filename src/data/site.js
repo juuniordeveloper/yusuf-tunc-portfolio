@@ -19,10 +19,10 @@ export const site = {
   locale: "tr_TR",
   language: "tr-TR",
   // İçeriği güncellediğinde bu tarihi de güncelle (sitemap'te görünür)
-  lastUpdated: "2026-12-25",
+  lastUpdated: "2026-12-28",
   title: `${profile.name}, ${profile.role}`,
   description:
-    "Yusuf Tunç, Türkiye'den bir front-end geliştirici. Next.js ve Three.js ile otel ve kafe uygulamaları, veri araçları, 3B siteler ve tarayıcı oyunları geliştiriyor.",
+    "Yusuf Tunç, Türkiye'den bir front-end geliştirici. Next.js ve Three.js ile otel ve kafe uygulamaları, veri araçları ve 3B tarayıcı oyunları geliştiriyor.",
   keywords: [
     "Yusuf Tunç",
     "front-end geliştirici",
@@ -33,7 +33,7 @@ export const site = {
     "TypeScript",
     "Three.js",
     "web uygulaması",
-    "3B web sitesi",
+    "3B tarayıcı oyunu",
     "Ricam Var",
     "Döküm",
     "Kahve Ortamı",

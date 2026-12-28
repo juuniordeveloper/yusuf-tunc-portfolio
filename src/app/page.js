@@ -10,14 +10,17 @@ import PaperScene from "@/components/scenes/PaperScene";
 import { profile } from "@/data/profile";
 import { findProject, projects } from "@/data/projects";
 
-// İlk proje girişin devamında; diğerleri, yaptıkları işi gösteren kendi sahnelerinde.
+// İsmin içinden geçişin kaç ekran boyu kaydırma sürdüğü. İlk sahne bu süre boyunca harflerin arkasında bekler.
+const PASSAGE = 1.4;
+
+// Her proje, yaptığı işi gösteren kendi sahnesinde.
 export default function Home() {
   return (
     <>
       <JsonLd />
       <main>
-        <Opening lead={profile.lead} projects={projects} />
-        <HotelScene project={findProject("ricam-var")} />
+        <Opening lead={profile.lead} projects={projects} run={PASSAGE} />
+        <HotelScene project={findProject("ricam-var")} lead={PASSAGE} />
         <DataScene project={findProject("dokum")} />
         <CoffeeScene project={findProject("kahve-ortami")} />
         <PaperScene project={findProject("cv-olusturucu")} />

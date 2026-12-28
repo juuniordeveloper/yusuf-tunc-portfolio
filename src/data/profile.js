@@ -2,9 +2,9 @@
 export const profile = {
   name: "Yusuf Tunç",
   role: "Front-end Geliştirici",
-  lead: "Oteller ve kafeler için uygulamalar, kişiler için siteler, tarayıcı için oyunlar geliştiriyorum.",
+  lead: "Oteller ve kafeler için uygulamalar, tarayıcıda çalışan araçlar ve oyunlar geliştiriyorum.",
   summary:
-    "Next.js ve TypeScript ile web uygulamaları, Three.js ile tarayıcıda çalışan 3B siteler ve oyunlar geliştiriyor. Öne çıkan işleri: Ricam Var, Döküm, Kahve Ortamı, CV Oluşturucu, Karayel, Kor Kalesi ve hidhalilibrahimdemir.com.",
+    "Next.js ve TypeScript ile web uygulamaları, Three.js ile tarayıcıda çalışan 3B oyunlar geliştiriyor. Öne çıkan işleri: Ricam Var, Döküm, Kahve Ortamı, CV Oluşturucu, Karayel ve Kor Kalesi.",
   email: "ytunc1192@gmail.com",
   location: "Türkiye",
   copyrightYear: 2026,

@@ -1,24 +1,29 @@
+/* İsim, arkasında sabit bekleyen ilk sahnenin üstünde durur; kaydırınca aradan çekilir */
+.opening {
+  z-index: 2;
+  pointer-events: none;
+}
 /* Tunç, ismin 0,885'i kadar geniş; sağında kalan yere en az 15rem'lik cümle sığmalı */
 .stage {
   --name-width: min((100vw - 2 * var(--gutter) - 15rem) / 0.885, var(--screen) * 1.32);
 }
+.stage[data-phase="name"] {
+  pointer-events: auto;
+}
+/* İsim kapalıyken arkadaki sahne çizilmez, klavyeyle de girilmez */
+.opening:has(> [data-phase="name"]) + section > div {
+  visibility: hidden;
+}
+.opening .stage,
 .inner {
-  background: var(--ground);
+  background: none;
 }
 
-.film,
 .fills,
 .fills > div,
 .mask {
   position: absolute;
   inset: 0;
-}
-/* Film imleçle hafifçe kayar: harflerin arkasında derinlik hissi */
-.film,
-.fills {
-  inset: -2%;
-  translate: calc(var(--mx, 0) * -1.2%) calc(var(--my, 0) * -1.2%);
-  transition: translate 0.9s var(--glide);
 }
 .mask {
   width: 100%;
@@ -26,7 +31,11 @@
   pointer-events: none;
 }
 
+/* Görüntü imleçle hafifçe kayar: harflerin arkasında derinlik hissi */
 .fills {
+  inset: -2%;
+  background: var(--ground);
+  translate: calc(var(--mx, 0) * -1.2%) calc(var(--my, 0) * -1.2%);
   transition: translate 0.9s var(--glide), opacity 0.35s, visibility 0s 0.35s;
 }
 .stage:not([data-phase="name"]) .fills {
@@ -109,7 +118,7 @@
   position: absolute;
   inset: auto var(--gutter) calc(1.5rem + var(--screen) - 100svh);
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: clamp(0.5rem, 1vw, 1rem);
 }
 .list li {
@@ -164,64 +173,10 @@
   color: var(--accent);
 }
 
-/* ——— İçinden geçince: ilk projenin filmi ——— */
-.first {
-  position: absolute;
-  inset: 0 0 -1px;
-  opacity: 0;
-  visibility: hidden;
-  background: linear-gradient(to top, rgb(8 12 18 / 0.92), rgb(8 12 18 / 0.5) 40%, rgb(8 12 18 / 0) 74%, rgb(8 12 18 / 0) 86%, rgb(8 12 18 / 0.75));
-  color: #f0f1ee;
-  pointer-events: none;
-  transition: opacity 0.6s, visibility 0s 0.6s;
-}
-.first > * {
-  pointer-events: auto;
-}
-.stage[data-phase="film"] .first {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.6s;
-}
-.first h2 {
-  z-index: 1;
-  width: auto;
-  top: auto;
-  bottom: calc(6.25rem + var(--screen) - 100svh);
-  max-width: 7em;
-  translate: 0 3rem;
-  transition: translate 0.9s var(--glide);
-}
-.first > div {
-  left: auto;
-  right: var(--gutter);
-  translate: 0 3rem;
-  transition: translate 0.9s 0.08s var(--glide);
-}
-.stage[data-phase="film"] .first :is(h2, h2 + div) {
-  translate: none;
-}
-.share {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  border-radius: 3px;
-  background: var(--accent);
-  transform: scaleX(var(--share, 0));
-  transform-origin: left;
-}
-.toggle {
-  opacity: 0;
-  visibility: hidden;
-}
-.stage[data-phase="film"] .toggle {
-  opacity: 1;
-  visibility: visible;
-}
 @media (max-aspect-ratio: 1/1) {
   /* İsim, altındaki cümle ve listeyle birlikte en kısa telefon ekranına da sığar */
   .stage {
-    --name-width: min(100vw - 2 * var(--gutter), 115svh - 26.5rem, 62svh);
+    --name-width: min(100vw - 2 * var(--gutter), 115svh - 23.5rem, 62svh);
   }
   .wide {
     display: none;
@@ -243,13 +198,6 @@
   }
   .list a {
     padding: 0.7rem 0 0.45rem;
-  }
-  .first h2 {
-    bottom: calc(19.5rem + var(--screen) - 100svh);
-  }
-  .first > div {
-    left: var(--gutter);
-    right: auto;
   }
 }
 
@@ -285,8 +233,5 @@
   }
   .list a span {
     display: none;
-  }
-  .first h2 {
-    bottom: calc(4.5rem + var(--screen) - 100svh);
   }
 }

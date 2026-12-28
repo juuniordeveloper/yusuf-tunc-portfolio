@@ -9,8 +9,9 @@ const clamp = (value) => Math.min(1, Math.max(0, value));
  * Sahnenin yüksekliği: içerik yolu + bir ekran (kendisi) + bir ekran (sonraki sahne üstünü örterken).
  * step: ilerlemenin düştüğü adım, goTo(i): sayfayı o adıma kaydırır.
  * onProgress, her karede en çok bir kez ve yalnızca sahne ekrandayken çağrılır.
+ * lead: sahne sabitlendikten kaç ekran sonra ilerlemeye başlar (girişin arkasında bekleyen ilk sahne).
  */
-export function useScene(steps = 1, onProgress) {
+export function useScene(steps = 1, { onProgress, lead = 0 } = {}) {
   const ref = useRef(null);
   const [step, setStep] = useState(0);
   const listener = useRef(onProgress);
@@ -28,13 +29,14 @@ export function useScene(steps = 1, onProgress) {
       frame = 0;
       const { top, height } = node.getBoundingClientRect();
       const screen = node.firstElementChild.offsetHeight;
-      const run = height - 2 * screen;
-      const progress = clamp(-top / run);
+      const run = height - (2 + lead) * screen;
+      const passed = -top - lead * screen;
+      const progress = clamp(passed / run);
       setStep(Math.min(steps - 1, Math.floor(progress * steps)));
       listener.current?.(progress);
       if (!scripted) return;
       node.style.setProperty("--p", progress);
-      node.style.setProperty("--q", clamp((-top - run) / screen));
+      node.style.setProperty("--q", clamp((passed - run) / screen));
     };
     const request = () => {
       frame ||= requestAnimationFrame(measure);
@@ -53,16 +55,17 @@ export function useScene(steps = 1, onProgress) {
       removeEventListener("resize", request);
       cancelAnimationFrame(frame);
     };
-  }, [steps]);
+  }, [steps, lead]);
 
   const goTo = useCallback(
     (index) => {
       const node = ref.current;
       const { top, height } = node.getBoundingClientRect();
-      const run = height - 2 * node.firstElementChild.offsetHeight;
-      scrollTo({ top: scrollY + top + (run * (index + 0.5)) / steps });
+      const screen = node.firstElementChild.offsetHeight;
+      const run = height - (2 + lead) * screen;
+      scrollTo({ top: scrollY + top + lead * screen + (run * (index + 0.5)) / steps });
     },
-    [steps],
+    [steps, lead],
   );
 
   return { ref, step, goTo };
